@@ -3,7 +3,7 @@
   "request_id": "test_01_chair",
   "status": "success",
   "blender_version": "3.6.23",
-  "execution_ms": 1732,
+  "execution_ms": 1753,
   "part_diagnostics": [
     {
       "part_id": 1,

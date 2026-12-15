@@ -3,7 +3,7 @@
   "request_id": "test_02_table",
   "status": "success",
   "blender_version": "3.6.23",
-  "execution_ms": 1654,
+  "execution_ms": 1589,
   "part_diagnostics": [
     {
       "part_id": 1,

@@ -3,7 +3,7 @@
   "request_id": "test_03_cabinet",
   "status": "success",
   "blender_version": "3.6.23",
-  "execution_ms": 1672,
+  "execution_ms": 1682,
   "part_diagnostics": [
     {
       "part_id": 1,

@@ -1,0 +1,81 @@
+{
+  "protocol_version": 1,
+  "request_id": "smoke_test_001",
+  "mode": "headless",
+  "complexity_budget": {
+    "max_parts": 32,
+    "max_evaluated_vertices": 15000,
+    "max_evaluated_faces": 15000,
+    "max_execution_ms": 15000
+  },
+  "output_paths": {
+    "blend_path": "generated/smoke_test.blend",
+    "glb_path": "generated/smoke_test.glb",
+    "preview_path": "generated/smoke_test.png"
+  },
+  "scene_plan": {
+    "plan_version": 1,
+    "asset_name": "wooden_block_test",
+    "category": "Prop",
+    "style": "LowPoly",
+    "materials": [
+      {
+        "id": 1,
+        "name": "OakWood",
+        "base_color": [
+          0.36,
+          0.2,
+          0.09,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.48
+      }
+    ],
+    "parts": [
+      {
+        "id": 1,
+        "name": "MainBlock",
+        "parent_id": null,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.8,
+          "depth": 0.6,
+          "height": 0.5
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.25
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "material_id": 1,
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.02,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      }
+    ]
+  }
+}

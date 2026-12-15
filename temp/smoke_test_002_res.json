@@ -1,0 +1,20 @@
+{
+  "protocol_version": 1,
+  "request_id": "smoke_test_002",
+  "status": "success",
+  "blender_version": "3.6.23",
+  "execution_ms": 1724,
+  "part_diagnostics": [
+    {
+      "part_id": 1,
+      "name": "MainBlock",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "error": null,
+  "warnings": []
+}

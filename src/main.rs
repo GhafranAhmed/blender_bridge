@@ -1,6 +1,7 @@
 mod bridge;
 mod compiler;
 mod dataset;
+mod eval;
 mod neural;
 mod planner;
 mod schema;
@@ -32,7 +33,7 @@ fn run_acceptance_suite() {
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-    let mode = args.get(1).map(|s| s.as_str()).unwrap_or("train_and_demo");
+    let mode = args.get(1).map(|s| s.as_str()).unwrap_or("eval");
 
     match mode {
         "acceptance" => run_acceptance_suite(),
@@ -56,17 +57,9 @@ fn main() {
                 eprintln!("Generation Error: {}", e);
             }
         }
-        _ => {
-            let start = Instant::now();
-            if let Err(e) = neural::trainer::train_and_evaluate("datasets/v1", "checkpoints/v1") {
-                eprintln!("Training Error: {}", e);
-                return;
-            }
-            println!("Training completed in {:?}\n", start.elapsed());
-
-            let demo_prompt = "a wide walnut wooden storage cabinet with two doors and warmbrass handles";
-            if let Err(e) = neural::inference::generate_3d_from_prompt(demo_prompt, "checkpoints/v1", "ai_demo_cabinet") {
-                eprintln!("Generation Error: {}", e);
+        "eval" | _ => {
+            if let Err(e) = eval::run_full_benchmark("datasets/v1", "checkpoints/v1", "results") {
+                eprintln!("Benchmark Error: {}", e);
             }
         }
     }

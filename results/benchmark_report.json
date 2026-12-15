@@ -1,0 +1,55 @@
+{
+  "system_name": "NeuroForge-3D v2.1",
+  "architecture": "Pure-Rust Burn Neural Planner + Trigonometric Spatial Reasoner + 4-Stage Validator",
+  "total_evaluated_samples": 2500,
+  "splits": [
+    {
+      "split_name": "val",
+      "sample_count": 285,
+      "category_acc_pct": 100.0,
+      "wood_acc_pct": 100.0,
+      "accent_acc_pct": 96.14035,
+      "dim_mae_cm": 5.9924927,
+      "pure_neural_pass_pct": 42.105263,
+      "unclamped_solver_pass_pct": 98.59649,
+      "neuro_symbolic_pass_pct": 100.0,
+      "avg_latency_ms": 0.079848066
+    },
+    {
+      "split_name": "test_attr",
+      "sample_count": 489,
+      "category_acc_pct": 100.0,
+      "wood_acc_pct": 95.092026,
+      "accent_acc_pct": 91.20654,
+      "dim_mae_cm": 10.002096,
+      "pure_neural_pass_pct": 24.948875,
+      "unclamped_solver_pass_pct": 100.0,
+      "neuro_symbolic_pass_pct": 100.0,
+      "avg_latency_ms": 0.0541544
+    },
+    {
+      "split_name": "test_param",
+      "sample_count": 845,
+      "category_acc_pct": 94.31953,
+      "wood_acc_pct": 100.0,
+      "accent_acc_pct": 93.9645,
+      "dim_mae_cm": 9.305298,
+      "pure_neural_pass_pct": 36.33136,
+      "unclamped_solver_pass_pct": 96.44971,
+      "neuro_symbolic_pass_pct": 100.0,
+      "avg_latency_ms": 0.076471
+    },
+    {
+      "split_name": "test_lang",
+      "sample_count": 881,
+      "category_acc_pct": 84.449486,
+      "wood_acc_pct": 100.0,
+      "accent_acc_pct": 93.8706,
+      "dim_mae_cm": 13.392437,
+      "pure_neural_pass_pct": 21.452894,
+      "unclamped_solver_pass_pct": 99.65948,
+      "neuro_symbolic_pass_pct": 100.0,
+      "avg_latency_ms": 0.061227355
+    }
+  ]
+}

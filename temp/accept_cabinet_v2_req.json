@@ -1,0 +1,568 @@
+{
+  "protocol_version": 1,
+  "request_id": "accept_cabinet_v2",
+  "mode": "headless",
+  "export_profile": "prototype_engine_importable",
+  "complexity_budget": {
+    "max_parts": 32,
+    "max_evaluated_vertices": 15000,
+    "max_evaluated_faces": 15000,
+    "max_array_instances": 16,
+    "max_subdivision_level": 2,
+    "max_execution_ms": 15000
+  },
+  "output_paths": {
+    "blend_path": "generated/accept_cabinet_v2.blend",
+    "glb_path": "generated/accept_cabinet_v2.glb",
+    "preview_path": "generated/accept_cabinet_v2.png"
+  },
+  "scene_plan": {
+    "plan_version": 1,
+    "asset_name": "accept_cabinet_v2",
+    "category": "Cabinet",
+    "style": "CleanModern",
+    "materials": [
+      {
+        "id": 1,
+        "name": "AshWood",
+        "base_color": [
+          0.48,
+          0.33,
+          0.18,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "alpha": 1.0
+      },
+      {
+        "id": 2,
+        "name": "WarmBrass",
+        "base_color": [
+          0.62,
+          0.49,
+          0.22,
+          1.0
+        ],
+        "metallic": 0.9,
+        "roughness": 0.25,
+        "alpha": 1.0
+      }
+    ],
+    "parts": [
+      {
+        "id": 1,
+        "name": "BottomPanel",
+        "parent_id": null,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.7836,
+          "depth": 0.3996,
+          "height": 0.02
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.01
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "TopPanel",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.7836,
+          "depth": 0.3996,
+          "height": 0.02
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            1.16
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "LeftPanel",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.02,
+          "depth": 0.42,
+          "height": 1.18
+        },
+        "transform": {
+          "position": [
+            -0.4,
+            0.0,
+            0.58
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "RightPanel",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.02,
+          "depth": 0.42,
+          "height": 1.18
+        },
+        "transform": {
+          "position": [
+            0.4,
+            0.0,
+            0.58
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "name": "BackPanel",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.7836,
+          "depth": 0.012,
+          "height": 1.18
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.204,
+            0.58
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": []
+      },
+      {
+        "id": 6,
+        "name": "Drawer_1",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.814,
+          "depth": 0.018,
+          "height": 0.3833333
+        },
+        "transform": {
+          "position": [
+            0.0,
+            -0.2172,
+            0.18966664
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "name": "DrawerPull_1",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.2296,
+          "depth": 0.016,
+          "height": 0.012
+        },
+        "transform": {
+          "position": [
+            0.0,
+            -0.23249999,
+            0.18966664
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": []
+      },
+      {
+        "id": 8,
+        "name": "Drawer_2",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.814,
+          "depth": 0.018,
+          "height": 0.3833333
+        },
+        "transform": {
+          "position": [
+            0.0,
+            -0.2172,
+            0.57699996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "name": "DrawerPull_2",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.2296,
+          "depth": 0.016,
+          "height": 0.012
+        },
+        "transform": {
+          "position": [
+            0.0,
+            -0.23249999,
+            0.57699996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": []
+      },
+      {
+        "id": 10,
+        "name": "Drawer_3",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.814,
+          "depth": 0.018,
+          "height": 0.3833333
+        },
+        "transform": {
+          "position": [
+            0.0,
+            -0.2172,
+            0.96433324
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "name": "DrawerPull_3",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.2296,
+          "depth": 0.016,
+          "height": 0.012
+        },
+        "transform": {
+          "position": [
+            0.0,
+            -0.23249999,
+            0.96433324
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": []
+      }
+    ],
+    "constraints": [
+      {
+        "GroundContact": {
+          "part_id": 1
+        }
+      }
+    ]
+  }
+}

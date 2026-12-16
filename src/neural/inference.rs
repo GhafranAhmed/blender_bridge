@@ -1,9 +1,79 @@
 use super::model::NeuroPlannerModel;
 use super::tokenizer::{WordTokenizer, MAX_SEQ_LEN, NGRAM_BUCKETS};
-use crate::dataset::parametric::{spec_to_scene_plan, AssetSpec};
+use crate::dataset::parametric::{spec_to_scene_plan, AssetSpec, PartPrimitive};
 use crate::schema::{ObjectCategory, OutputPaths};
 use crate::validator;
 use burn::prelude::*;
+
+pub fn clamp_dims_for_category(
+    category: ObjectCategory,
+    raw_w: f32,
+    raw_d: f32,
+    raw_h: f32,
+    raw_splay: f32,
+) -> (f32, f32, f32, f32) {
+    match category {
+        ObjectCategory::Chair => (
+            raw_w.clamp(0.42, 0.60),
+            raw_d.clamp(0.42, 0.50),
+            raw_h.clamp(0.42, 0.48),
+            raw_splay.clamp(4.0, 8.5),
+        ),
+        ObjectCategory::Table => (
+            raw_w.clamp(0.90, 1.80),
+            raw_d.clamp(0.60, 0.98),
+            raw_h.clamp(0.42, 0.80),
+            raw_splay.clamp(0.0, 7.5),
+        ),
+        ObjectCategory::Cabinet => (
+            raw_w.clamp(0.65, 1.10),
+            raw_d.clamp(0.34, 0.48),
+            raw_h.clamp(0.75, 1.55),
+            0.0,
+        ),
+        ObjectCategory::Shelf => (
+            raw_w.clamp(0.65, 1.05),
+            raw_d.clamp(0.30, 0.42),
+            raw_h.clamp(1.00, 1.55),
+            0.0,
+        ),
+        ObjectCategory::Crate => (
+            raw_w.clamp(0.42, 0.75),
+            raw_d.clamp(0.34, 0.55),
+            raw_h.clamp(0.30, 0.52),
+            0.0,
+        ),
+        ObjectCategory::Barrel => {
+            let diam = raw_w.clamp(0.42, 0.62);
+            (diam, diam, raw_h.clamp(0.62, 0.92), 0.0)
+        }
+        ObjectCategory::Chest => (
+            raw_w.clamp(0.68, 1.10),
+            raw_d.clamp(0.38, 0.54),
+            raw_h.clamp(0.44, 0.66),
+            0.0,
+        ),
+        ObjectCategory::Lamp => (
+            raw_w.clamp(0.28, 0.48),
+            raw_d.clamp(0.28, 0.48),
+            raw_h.clamp(0.38, 1.55),
+            7.0,
+        ),
+        ObjectCategory::Lantern => (
+            raw_w.clamp(0.18, 0.28),
+            raw_d.clamp(0.18, 0.28),
+            raw_h.clamp(0.28, 0.46),
+            0.0,
+        ),
+        ObjectCategory::Tool => (0.22, 0.26, raw_h.clamp(0.34, 0.78), 0.0),
+        ObjectCategory::Prop => (
+            raw_w.clamp(0.24, 0.42),
+            raw_d.clamp(0.24, 0.42),
+            raw_h.clamp(0.24, 0.95),
+            0.0,
+        ),
+    }
+}
 
 pub fn predict_spec(prompt: &str, ckpt_dir: &str) -> Result<AssetSpec, String> {
     let tokenizer = WordTokenizer::load(&format!("{}/vocab.json", ckpt_dir))?;
@@ -24,19 +94,19 @@ pub fn predict_spec(prompt: &str, ckpt_dir: &str) -> Result<AssetSpec, String> {
     let wood_id: i64 = out.wood_logits.argmax(1).reshape([1]).to_data().try_to_vec().unwrap()[0];
     let acc_id: i64 = out.accent_logits.argmax(1).reshape([1]).to_data().try_to_vec().unwrap()[0];
     let cush_id: i64 = out.cushion_logits.argmax(1).reshape([1]).to_data().try_to_vec().unwrap()[0];
+    let bp_id: i64 = out.base_prim_logits.argmax(1).reshape([1]).to_data().try_to_vec().unwrap()[0];
+    let mp_id: i64 = out.body_prim_logits.argmax(1).reshape([1]).to_data().try_to_vec().unwrap()[0];
+    let tp_id: i64 = out.top_prim_logits.argmax(1).reshape([1]).to_data().try_to_vec().unwrap()[0];
     let dims: Vec<f32> = out.dims_pred.to_data().try_to_vec().unwrap();
 
-    let category = match cat_id {
-        0 => ObjectCategory::Chair,
-        1 => ObjectCategory::Table,
-        _ => ObjectCategory::Cabinet,
-    };
-
-    let (h_min, h_max) = match category {
-        ObjectCategory::Chair => (0.41, 0.48),
-        ObjectCategory::Table => (0.42, 0.80),
-        _ => (0.75, 1.55),
-    };
+    let category = ObjectCategory::from_index(cat_id.max(0) as usize);
+    let (width, depth, height, splay_deg) = clamp_dims_for_category(
+        category,
+        dims[0] * 2.0,
+        dims[1] * 1.2,
+        dims[2] * 1.6,
+        dims[3] * 12.0,
+    );
 
     Ok(AssetSpec {
         category,
@@ -44,11 +114,14 @@ pub fn predict_spec(prompt: &str, ckpt_dir: &str) -> Result<AssetSpec, String> {
         shelf_count: (sh_id.clamp(0, 2) + 2) as usize,
         wood_idx: wood_id.clamp(0, 4) as usize,
         accent_idx: acc_id.clamp(0, 3) as usize,
-        width: (dims[0] * 2.0).clamp(0.40, 1.85),
-        depth: (dims[1] * 1.2).clamp(0.34, 1.05),
-        height: (dims[2] * 1.6).clamp(h_min, h_max),
-        splay_deg: (dims[3] * 12.0).clamp(0.0, 10.0),
+        width,
+        depth,
+        height,
+        splay_deg,
         has_cushion: cush_id == 1,
+        base_prim: PartPrimitive::from_index(bp_id.max(0) as usize),
+        body_prim: PartPrimitive::from_index(mp_id.max(0) as usize),
+        top_prim: PartPrimitive::from_index(tp_id.max(0) as usize),
     })
 }
 

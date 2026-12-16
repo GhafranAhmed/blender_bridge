@@ -26,6 +26,7 @@ pub enum SweepProfile {
 pub enum GeometryType {
     Box { width: f32, depth: f32, height: f32 },
     Cylinder { radius_top: f32, radius_bottom: f32, height: f32, segments: u32 },
+    HollowCylinder { radius_top: f32, radius_bottom: f32, wall_thickness: f32, height: f32, segments: u32 },
     Sphere { radius: f32, rings: u32, segments: u32 },
     Cone { radius_bottom: f32, height: f32, segments: u32 },
     Torus { major_radius: f32, minor_radius: f32, major_segments: u32, minor_segments: u32 },

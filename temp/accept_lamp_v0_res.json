@@ -1,0 +1,65 @@
+{
+  "protocol_version": 1,
+  "request_id": "accept_lamp_v0",
+  "status": "success",
+  "blender_version": "3.6.23",
+  "execution_ms": 1748,
+  "part_diagnostics": [
+    {
+      "part_id": 1,
+      "name": "LampBase",
+      "vertex_count": 56,
+      "face_count": 30,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 2,
+      "name": "BaseCollar",
+      "vertex_count": 48,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 3,
+      "name": "LampStem",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 4,
+      "name": "BulbSocket",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 5,
+      "name": "LampBulb",
+      "vertex_count": 222,
+      "face_count": 240,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 6,
+      "name": "LampShade",
+      "vertex_count": 128,
+      "face_count": 128,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "error": null,
+  "warnings": []
+}

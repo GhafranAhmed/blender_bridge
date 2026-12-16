@@ -26,6 +26,7 @@ pub fn enforce_budget(req: &BridgeRequest) -> Result<(), String> {
         let mut part_verts = match &part.geometry {
             GeometryType::Box { .. } => 24,
             GeometryType::Cylinder { segments, .. } => segments * 4,
+            GeometryType::HollowCylinder { segments, .. } => segments * 8,
             GeometryType::Sphere { rings, segments, .. } => rings * segments,
             GeometryType::Cone { segments, .. } => segments * 3,
             GeometryType::Torus { major_segments, minor_segments, .. } => major_segments * minor_segments,

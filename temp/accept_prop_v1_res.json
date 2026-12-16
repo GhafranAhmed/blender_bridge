@@ -1,0 +1,38 @@
+{
+  "protocol_version": 1,
+  "request_id": "accept_prop_v1",
+  "status": "success",
+  "blender_version": "3.6.23",
+  "execution_ms": 1620,
+  "part_diagnostics": [
+    {
+      "part_id": 1,
+      "name": "Tome_Bottom",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 2,
+      "name": "Tome_Middle",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 3,
+      "name": "Tome_Top",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "error": null,
+  "warnings": []
+}

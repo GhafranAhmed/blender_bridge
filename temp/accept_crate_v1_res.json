@@ -1,0 +1,47 @@
+{
+  "protocol_version": 1,
+  "request_id": "accept_crate_v1",
+  "status": "success",
+  "blender_version": "3.6.23",
+  "execution_ms": 1686,
+  "part_diagnostics": [
+    {
+      "part_id": 1,
+      "name": "CrateBody",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 2,
+      "name": "CrateLid",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 3,
+      "name": "SideHandle_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 4,
+      "name": "SideHandle_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "error": null,
+  "warnings": []
+}

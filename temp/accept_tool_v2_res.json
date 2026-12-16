@@ -1,0 +1,47 @@
+{
+  "protocol_version": 1,
+  "request_id": "accept_tool_v2",
+  "status": "success",
+  "blender_version": "3.6.23",
+  "execution_ms": 1666,
+  "part_diagnostics": [
+    {
+      "part_id": 1,
+      "name": "PlaneSole",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 2,
+      "name": "FrontKnob",
+      "vertex_count": 178,
+      "face_count": 192,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 3,
+      "name": "PlaneBlade",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 4,
+      "name": "RearTote",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "error": null,
+  "warnings": []
+}

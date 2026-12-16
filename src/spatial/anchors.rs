@@ -6,7 +6,8 @@ pub fn part_half_extents(part: &Part) -> [f32; 3] {
     let s = part.transform.scale;
     let raw = match &part.geometry {
         GeometryType::Box { width, depth, height } => [width * 0.5, depth * 0.5, height * 0.5],
-        GeometryType::Cylinder { radius_top, radius_bottom, height, .. } => {
+        GeometryType::Cylinder { radius_top, radius_bottom, height, .. }
+        | GeometryType::HollowCylinder { radius_top, radius_bottom, height, .. } => {
             let r = radius_top.max(*radius_bottom);
             [r, r, height * 0.5]
         }

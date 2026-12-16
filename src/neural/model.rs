@@ -1,4 +1,5 @@
 use super::tokenizer::NGRAM_BUCKETS;
+use crate::schema::ObjectCategory;
 use burn::{
     module::Module,
     nn::{Embedding, EmbeddingConfig, Gelu, LayerNorm, LayerNormConfig, Linear, LinearConfig},
@@ -7,13 +8,16 @@ use burn::{
 
 #[derive(Debug, Clone)]
 pub struct ModelOutput {
-    pub cat_logits: Tensor<2>,     // [B, 3]
-    pub variant_logits: Tensor<2>, // [B, 3]
-    pub shelves_logits: Tensor<2>, // [B, 3] (2, 3, or 4 shelves)
-    pub wood_logits: Tensor<2>,    // [B, 5]
-    pub accent_logits: Tensor<2>,  // [B, 4]
-    pub cushion_logits: Tensor<2>, // [B, 2]
-    pub dims_pred: Tensor<2>,      // [B, 4] normalized [w, d, h, splay]
+    pub cat_logits: Tensor<2>,       // [B, 11]
+    pub variant_logits: Tensor<2>,   // [B, 3]
+    pub shelves_logits: Tensor<2>,   // [B, 3]
+    pub wood_logits: Tensor<2>,      // [B, 5]
+    pub accent_logits: Tensor<2>,    // [B, 4]
+    pub cushion_logits: Tensor<2>,   // [B, 2]
+    pub base_prim_logits: Tensor<2>, // [B, 4] (Block, Cylinder, HollowCylinder, Cone)
+    pub body_prim_logits: Tensor<2>, // [B, 4]
+    pub top_prim_logits: Tensor<2>,  // [B, 4]
+    pub dims_pred: Tensor<2>,        // [B, 4] normalized [w, d, h, splay]
 }
 
 #[derive(Module, Debug)]
@@ -31,6 +35,9 @@ pub struct NeuroPlannerModel {
     head_wood: Linear,
     head_accent: Linear,
     head_cushion: Linear,
+    head_base_prim: Linear,
+    head_body_prim: Linear,
+    head_top_prim: Linear,
     head_dims: Linear,
     d_model: usize,
 }
@@ -38,7 +45,7 @@ pub struct NeuroPlannerModel {
 impl NeuroPlannerModel {
     pub fn new(vocab_size: usize, device: &Device) -> Self {
         let d_model = 96;
-        let hidden = 160;
+        let hidden = 192;
         Self {
             embedding: EmbeddingConfig::new(vocab_size, d_model).init(device),
             fc_word: LinearConfig::new(d_model, hidden).init(device),
@@ -47,12 +54,15 @@ impl NeuroPlannerModel {
             fc2: LinearConfig::new(hidden, hidden).init(device),
             norm2: LayerNormConfig::new(hidden).init(device),
             gelu: Gelu::new(),
-            head_cat: LinearConfig::new(hidden, 3).init(device),
+            head_cat: LinearConfig::new(hidden, ObjectCategory::ALL.len()).init(device),
             head_variant: LinearConfig::new(hidden, 3).init(device),
             head_shelves: LinearConfig::new(hidden, 3).init(device),
             head_wood: LinearConfig::new(hidden, 5).init(device),
             head_accent: LinearConfig::new(hidden, 4).init(device),
             head_cushion: LinearConfig::new(hidden, 2).init(device),
+            head_base_prim: LinearConfig::new(hidden, 4).init(device),
+            head_body_prim: LinearConfig::new(hidden, 4).init(device),
+            head_top_prim: LinearConfig::new(hidden, 4).init(device),
             head_dims: LinearConfig::new(hidden, 4).init(device),
             d_model,
         }
@@ -77,6 +87,9 @@ impl NeuroPlannerModel {
             wood_logits: self.head_wood.forward(h2.clone()),
             accent_logits: self.head_accent.forward(h2.clone()),
             cushion_logits: self.head_cushion.forward(h2.clone()),
+            base_prim_logits: self.head_base_prim.forward(h2.clone()),
+            body_prim_logits: self.head_body_prim.forward(h2.clone()),
+            top_prim_logits: self.head_top_prim.forward(h2.clone()),
             dims_pred: self.head_dims.forward(h2),
         }
     }

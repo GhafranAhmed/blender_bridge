@@ -1,0 +1,29 @@
+{
+  "protocol_version": 1,
+  "request_id": "accept_tool_v0",
+  "status": "success",
+  "blender_version": "3.6.23",
+  "execution_ms": 1664,
+  "part_diagnostics": [
+    {
+      "part_id": 1,
+      "name": "MalletHandle",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 2,
+      "name": "MalletHead",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "error": null,
+  "warnings": []
+}

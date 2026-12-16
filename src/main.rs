@@ -8,27 +8,106 @@ mod schema;
 mod spatial;
 mod validator;
 
+use dataset::parametric::{spec_to_scene_plan, AssetSpec, PartPrimitive};
 use schema::{ObjectCategory, OutputPaths};
 use std::env;
 use std::time::Instant;
 
 fn run_acceptance_suite() {
-    for (label, cat) in [
-        ("test_01_chair", ObjectCategory::Chair),
-        ("test_02_table", ObjectCategory::Table),
-        ("test_03_cabinet", ObjectCategory::Cabinet),
-    ] {
-        let mut plan = planner::build_acceptance_prototype(cat);
-        let outputs = OutputPaths {
-            blend_path: format!("generated/{}.blend", label),
-            glb_path: format!("generated/{}.glb", label),
-            preview_path: format!("generated/{}.png", label),
-        };
-        match validator::build_and_validate(label, &mut plan, outputs) {
-            Ok((res, _)) => println!("[{}] PASS ({} parts)", label, res.part_diagnostics.len()),
-            Err(e) => eprintln!("[{}] FAIL: {}", label, e),
+    let mut passed = 0usize;
+    let total = ObjectCategory::ALL.len() * 3;
+
+    for cat in ObjectCategory::ALL {
+        for variant_idx in 0..3 {
+            let label = format!("accept_{:?}_v{}", cat, variant_idx).to_lowercase();
+            let spec = AssetSpec {
+                category: cat,
+                variant_idx,
+                shelf_count: 3,
+                wood_idx: variant_idx % 5,
+                accent_idx: variant_idx % 3,
+                width: match cat {
+                    ObjectCategory::Table => 1.30,
+                    ObjectCategory::Cabinet | ObjectCategory::Shelf | ObjectCategory::Chest => 0.82,
+                    ObjectCategory::Crate => 0.56,
+                    ObjectCategory::Barrel => 0.50,
+                    ObjectCategory::Chair => 0.52,
+                    ObjectCategory::Lamp => 0.36,
+                    _ => 0.26,
+                },
+                depth: match cat {
+                    ObjectCategory::Table => 0.78,
+                    ObjectCategory::Chair => 0.46,
+                    ObjectCategory::Cabinet | ObjectCategory::Shelf | ObjectCategory::Chest => 0.42,
+                    ObjectCategory::Barrel => 0.50,
+                    _ => 0.28,
+                },
+                height: match cat {
+                    ObjectCategory::Chair => 0.45,
+                    ObjectCategory::Table => if variant_idx == 1 { 0.46 } else { 0.75 },
+                    ObjectCategory::Cabinet | ObjectCategory::Shelf => 1.18,
+                    ObjectCategory::Chest => 0.54,
+                    ObjectCategory::Crate => 0.40,
+                    ObjectCategory::Barrel => 0.76,
+                    ObjectCategory::Lamp => if variant_idx == 1 { 1.35 } else { 0.46 },
+                    ObjectCategory::Lantern => 0.36,
+                    ObjectCategory::Tool => 0.58,
+                    ObjectCategory::Prop => 0.65,
+                },
+                splay_deg: 5.5,
+                has_cushion: true,
+                base_prim: match cat {
+                    ObjectCategory::Barrel | ObjectCategory::Lamp => PartPrimitive::Cylinder,
+                    _ => PartPrimitive::Block,
+                },
+                body_prim: match cat {
+                    ObjectCategory::Barrel => {
+                        if variant_idx == 1 {
+                            PartPrimitive::HollowCylinder
+                        } else {
+                            PartPrimitive::Cylinder
+                        }
+                    }
+                    ObjectCategory::Lamp => {
+                        if variant_idx == 2 {
+                            PartPrimitive::Block
+                        } else {
+                            PartPrimitive::Cylinder
+                        }
+                    }
+                    ObjectCategory::Tool => {
+                        if variant_idx == 0 {
+                            PartPrimitive::Cylinder
+                        } else {
+                            PartPrimitive::Block
+                        }
+                    }
+                    _ => PartPrimitive::Block,
+                },
+                top_prim: match cat {
+                    ObjectCategory::Barrel => PartPrimitive::Cylinder,
+                    ObjectCategory::Lamp => PartPrimitive::HollowCylinder,
+                    ObjectCategory::Lantern => PartPrimitive::Cone,
+                    _ => PartPrimitive::Block,
+                },
+            };
+
+            let mut plan = spec_to_scene_plan(&spec, &label);
+            let outputs = OutputPaths {
+                blend_path: format!("generated/{}.blend", label),
+                glb_path: format!("generated/{}.glb", label),
+                preview_path: format!("generated/{}.png", label),
+            };
+            match validator::build_and_validate(&label, &mut plan, outputs) {
+                Ok((res, _)) => {
+                    passed += 1;
+                    println!("[{:02}/{}] {} PASS ({} parts)", passed, total, label, res.part_diagnostics.len());
+                }
+                Err(e) => eprintln!("[FAIL] {}: {}", label, e),
+            }
         }
     }
+    println!("\nAcceptance Gate Summary: {}/{} architectures validated in Blender.", passed, total);
 }
 
 fn main() {
@@ -37,13 +116,13 @@ fn main() {
 
     match mode {
         "acceptance" => run_acceptance_suite(),
-        "dataset" => match dataset::generate_synthetic_dataset(8_000, 2026_12_16, "datasets/v1") {
-            Ok(m) => println!("Generated {} validated samples across 9 architectures.", m.total_valid_samples),
+        "dataset" => match dataset::generate_synthetic_dataset(15_000, 2026_12_16, "datasets/v2") {
+            Ok(m) => println!("Generated {} validated samples across 33 architectures.", m.total_valid_samples),
             Err(e) => eprintln!("Dataset Error: {}", e),
         },
         "train" => {
             let start = Instant::now();
-            if let Err(e) = neural::trainer::train_and_evaluate("datasets/v1", "checkpoints/v1") {
+            if let Err(e) = neural::trainer::train_and_evaluate("datasets/v2", "checkpoints/v2") {
                 eprintln!("Training Error: {}", e);
             } else {
                 println!("Training completed in {:?}", start.elapsed());
@@ -51,14 +130,14 @@ fn main() {
         }
         "generate" => {
             let prompt = args.get(2).map(|s| s.as_str())
-                .unwrap_or("a tall oak open wooden bookshelf with 4 shelves");
+                .unwrap_or("a medium walnut arched-lid treasure chest with warmbrass lock");
             let out_name = args.get(3).map(|s| s.as_str()).unwrap_or("ai_generated_asset");
-            if let Err(e) = neural::inference::generate_3d_from_prompt(prompt, "checkpoints/v1", out_name) {
+            if let Err(e) = neural::inference::generate_3d_from_prompt(prompt, "checkpoints/v2", out_name) {
                 eprintln!("Generation Error: {}", e);
             }
         }
         "eval" | _ => {
-            if let Err(e) = eval::run_full_benchmark("datasets/v1", "checkpoints/v1", "results") {
+            if let Err(e) = eval::run_full_benchmark("datasets/v2", "checkpoints/v2", "results") {
                 eprintln!("Benchmark Error: {}", e);
             }
         }

@@ -102,6 +102,32 @@ def build_part_object(part):
             bm, cap_ends=True, cap_tris=False, segments=geom["segments"],
             radius1=geom["radius_bottom"], radius2=geom["radius_top"], depth=geom["height"],
         )
+    elif gtype == "HollowCylinder":
+        segs = max(8, geom["segments"])
+        hh = geom["height"] * 0.5
+        t = geom["wall_thickness"]
+        r_bot_out = geom["radius_bottom"]
+        r_top_out = geom["radius_top"]
+        r_bot_in = max(0.004, r_bot_out - t)
+        r_top_in = max(0.004, r_top_out - t)
+
+        bot_out, top_out, bot_in, top_in = [], [], [], []
+        for i in range(segs):
+            ang = 2.0 * math.pi * i / segs
+            c, s = math.cos(ang), math.sin(ang)
+            bot_out.append(bm.verts.new((r_bot_out * c, r_bot_out * s, -hh)))
+            top_out.append(bm.verts.new((r_top_out * c, r_top_out * s, hh)))
+            bot_in.append(bm.verts.new((r_bot_in * c, r_bot_in * s, -hh)))
+            top_in.append(bm.verts.new((r_top_in * c, r_top_in * s, hh)))
+
+        for i in range(segs):
+            nxt = (i + 1) % segs
+            bm.faces.new((bot_out[i], bot_out[nxt], top_out[nxt], top_out[i]))
+            bm.faces.new((bot_in[nxt], bot_in[i], top_in[i], top_in[nxt]))
+            bm.faces.new((top_out[i], top_out[nxt], top_in[nxt], top_in[i]))
+            bm.faces.new((bot_in[i], bot_in[nxt], bot_out[nxt], bot_out[i]))
+
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     elif gtype == "Sphere":
         bmesh.ops.create_uvsphere(
             bm, u_segments=geom["segments"], v_segments=geom["rings"], radius=geom["radius"]

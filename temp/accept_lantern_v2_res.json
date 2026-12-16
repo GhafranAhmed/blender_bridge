@@ -1,0 +1,83 @@
+{
+  "protocol_version": 1,
+  "request_id": "accept_lantern_v2",
+  "status": "success",
+  "blender_version": "3.6.23",
+  "execution_ms": 1668,
+  "part_diagnostics": [
+    {
+      "part_id": 1,
+      "name": "LanternBase",
+      "vertex_count": 12,
+      "face_count": 8,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 2,
+      "name": "LanternGlass",
+      "vertex_count": 12,
+      "face_count": 8,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 3,
+      "name": "Guard_Left",
+      "vertex_count": 20,
+      "face_count": 12,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 4,
+      "name": "Guard_Right",
+      "vertex_count": 20,
+      "face_count": 12,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 5,
+      "name": "Guard_Front",
+      "vertex_count": 20,
+      "face_count": 12,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 6,
+      "name": "Guard_Rear",
+      "vertex_count": 20,
+      "face_count": 12,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 7,
+      "name": "LanternCap",
+      "vertex_count": 7,
+      "face_count": 7,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 8,
+      "name": "CarryRing",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "error": null,
+  "warnings": []
+}

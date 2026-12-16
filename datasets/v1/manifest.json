@@ -1,13 +1,13 @@
 {
   "dataset_version": 1,
-  "seed": 20261215,
-  "total_valid_samples": 5000,
-  "rejected_samples": 562,
+  "seed": 20261216,
+  "total_valid_samples": 8000,
+  "rejected_samples": 945,
   "split_counts": {
-    "test_param": 845,
-    "val": 285,
-    "train": 2500,
-    "test_attr": 489,
-    "test_lang": 881
+    "test_attr": 860,
+    "val": 492,
+    "test_lang": 1565,
+    "train": 4319,
+    "test_param": 764
   }
 }

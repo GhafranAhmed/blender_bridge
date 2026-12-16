@@ -1,0 +1,426 @@
+{
+  "protocol_version": 1,
+  "request_id": "test_axe",
+  "mode": "headless",
+  "export_profile": "prototype_engine_importable",
+  "complexity_budget": {
+    "max_parts": 32,
+    "max_evaluated_vertices": 15000,
+    "max_evaluated_faces": 15000,
+    "max_array_instances": 16,
+    "max_subdivision_level": 2,
+    "max_execution_ms": 15000
+  },
+  "output_paths": {
+    "blend_path": "generated/test_axe.blend",
+    "glb_path": "generated/test_axe.glb",
+    "preview_path": "generated/test_axe.png"
+  },
+  "scene_plan": {
+    "plan_version": 1,
+    "asset_name": "test_axe",
+    "category": "Tool",
+    "style": "Rustic",
+    "materials": [
+      {
+        "id": 1,
+        "name": "AshWood",
+        "base_color": [
+          0.48,
+          0.33,
+          0.18,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "alpha": 1.0
+      },
+      {
+        "id": 2,
+        "name": "BrushedSteel",
+        "base_color": [
+          0.65,
+          0.67,
+          0.7,
+          1.0
+        ],
+        "metallic": 0.9,
+        "roughness": 0.25,
+        "alpha": 1.0
+      },
+      {
+        "id": 3,
+        "name": "CharcoalLinen",
+        "base_color": [
+          0.14,
+          0.16,
+          0.19,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.85,
+        "alpha": 1.0
+      },
+      {
+        "id": 4,
+        "name": "WarmLanternGlass",
+        "base_color": [
+          0.95,
+          0.85,
+          0.55,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.15,
+        "alpha": 0.75
+      }
+    ],
+    "parts": [
+      {
+        "id": 1,
+        "name": "AxePommel",
+        "parent_id": null,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.028,
+          "depth": 0.044,
+          "height": 0.026
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.013
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.005,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "AxeHandle",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.022,
+          "depth": 0.036,
+          "height": 0.5118196
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.26740977
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.005,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "AxeCollar",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.036,
+          "depth": 0.046,
+          "height": 0.08956843
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.5666038
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.003,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "AxeCheek_Left",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.038,
+          "depth": 0.024,
+          "height": 0.103899375
+        },
+        "transform": {
+          "position": [
+            -0.0355,
+            0.0,
+            0.5666038
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "name": "AxeBlade_Left",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.042,
+          "depth": 0.011,
+          "height": 0.13076991
+        },
+        "transform": {
+          "position": [
+            -0.074,
+            0.0,
+            0.5666038
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 25.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "name": "AxeCheek_Right",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.038,
+          "depth": 0.024,
+          "height": 0.103899375
+        },
+        "transform": {
+          "position": [
+            0.0355,
+            0.0,
+            0.5666038
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "name": "AxeBlade_Right",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.042,
+          "depth": 0.011,
+          "height": 0.13076991
+        },
+        "transform": {
+          "position": [
+            0.074,
+            0.0,
+            0.5666038
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 25.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "GroundContact": {
+          "part_id": 1
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "protocol_version": 1,
+  "request_id": "test_lamp",
+  "status": "success",
+  "blender_version": "3.6.23",
+  "execution_ms": 1602,
+  "part_diagnostics": [
+    {
+      "part_id": 1,
+      "name": "TripodShade",
+      "vertex_count": 56,
+      "face_count": 30,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 2,
+      "name": "SocketNeck",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 3,
+      "name": "TripodHub",
+      "vertex_count": 48,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 4,
+      "name": "TripodLeg_1",
+      "vertex_count": 32,
+      "face_count": 18,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 5,
+      "name": "TripodLeg_2",
+      "vertex_count": 32,
+      "face_count": 18,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 6,
+      "name": "TripodLeg_3",
+      "vertex_count": 32,
+      "face_count": 18,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "error": null,
+  "warnings": []
+}

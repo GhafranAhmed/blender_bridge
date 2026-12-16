@@ -1,0 +1,56 @@
+{
+  "protocol_version": 1,
+  "request_id": "test_table_cyl",
+  "status": "success",
+  "blender_version": "3.6.23",
+  "execution_ms": 1580,
+  "part_diagnostics": [
+    {
+      "part_id": 1,
+      "name": "TableTop",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 2,
+      "name": "Leg_FrontLeft",
+      "vertex_count": 96,
+      "face_count": 82,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 3,
+      "name": "Leg_FrontRight",
+      "vertex_count": 96,
+      "face_count": 82,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 4,
+      "name": "Leg_RearLeft",
+      "vertex_count": 96,
+      "face_count": 82,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 5,
+      "name": "Leg_RearRight",
+      "vertex_count": 96,
+      "face_count": 82,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "error": null,
+  "warnings": []
+}

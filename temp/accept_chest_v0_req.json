@@ -1,0 +1,427 @@
+{
+  "protocol_version": 1,
+  "request_id": "accept_chest_v0",
+  "mode": "headless",
+  "export_profile": "prototype_engine_importable",
+  "complexity_budget": {
+    "max_parts": 32,
+    "max_evaluated_vertices": 15000,
+    "max_evaluated_faces": 15000,
+    "max_array_instances": 16,
+    "max_subdivision_level": 2,
+    "max_execution_ms": 15000
+  },
+  "output_paths": {
+    "blend_path": "generated/accept_chest_v0.blend",
+    "glb_path": "generated/accept_chest_v0.glb",
+    "preview_path": "generated/accept_chest_v0.png"
+  },
+  "scene_plan": {
+    "plan_version": 1,
+    "asset_name": "accept_chest_v0",
+    "category": "Chest",
+    "style": "Rustic",
+    "materials": [
+      {
+        "id": 1,
+        "name": "OakWood",
+        "base_color": [
+          0.34,
+          0.18,
+          0.08,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "alpha": 1.0
+      },
+      {
+        "id": 2,
+        "name": "BrushedSteel",
+        "base_color": [
+          0.65,
+          0.67,
+          0.7,
+          1.0
+        ],
+        "metallic": 0.9,
+        "roughness": 0.25,
+        "alpha": 1.0
+      },
+      {
+        "id": 3,
+        "name": "CharcoalLinen",
+        "base_color": [
+          0.14,
+          0.16,
+          0.19,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.85,
+        "alpha": 1.0
+      },
+      {
+        "id": 4,
+        "name": "WarmLanternGlass",
+        "base_color": [
+          0.95,
+          0.85,
+          0.55,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.15,
+        "alpha": 0.75
+      }
+    ],
+    "parts": [
+      {
+        "id": 1,
+        "name": "ChestBottom",
+        "parent_id": null,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.7836,
+          "depth": 0.3836,
+          "height": 0.02
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.01
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.005,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Wall_Left",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.02,
+          "depth": 0.42,
+          "height": 0.514
+        },
+        "transform": {
+          "position": [
+            -0.4,
+            0.0,
+            0.247
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.005,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Wall_Right",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.02,
+          "depth": 0.42,
+          "height": 0.514
+        },
+        "transform": {
+          "position": [
+            0.4,
+            0.0,
+            0.247
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.005,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "Wall_Front",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.7836,
+          "depth": 0.02,
+          "height": 0.514
+        },
+        "transform": {
+          "position": [
+            0.0,
+            -0.19999999,
+            0.247
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.005,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "name": "Wall_Rear",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.7836,
+          "depth": 0.02,
+          "height": 0.514
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.19999999,
+            0.247
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.005,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "name": "FlatLid",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.828,
+          "depth": 0.42799997,
+          "height": 0.0275
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.51625
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.005,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "name": "TrunkClasp",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.075,
+          "depth": 0.014,
+          "height": 0.085
+        },
+        "transform": {
+          "position": [
+            0.0,
+            -0.2155,
+            0.457
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": []
+      }
+    ],
+    "constraints": [
+      {
+        "GroundContact": {
+          "part_id": 1
+        }
+      }
+    ]
+  }
+}

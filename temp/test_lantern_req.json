@@ -1,0 +1,686 @@
+{
+  "protocol_version": 1,
+  "request_id": "test_lantern",
+  "mode": "headless",
+  "export_profile": "prototype_engine_importable",
+  "complexity_budget": {
+    "max_parts": 32,
+    "max_evaluated_vertices": 15000,
+    "max_evaluated_faces": 15000,
+    "max_array_instances": 16,
+    "max_subdivision_level": 2,
+    "max_execution_ms": 15000
+  },
+  "output_paths": {
+    "blend_path": "generated/test_lantern.blend",
+    "glb_path": "generated/test_lantern.glb",
+    "preview_path": "generated/test_lantern.png"
+  },
+  "scene_plan": {
+    "plan_version": 1,
+    "asset_name": "test_lantern",
+    "category": "Lantern",
+    "style": "Stylized",
+    "materials": [
+      {
+        "id": 1,
+        "name": "AshWood",
+        "base_color": [
+          0.48,
+          0.33,
+          0.18,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "alpha": 1.0
+      },
+      {
+        "id": 2,
+        "name": "MatteBlack",
+        "base_color": [
+          0.08,
+          0.08,
+          0.09,
+          1.0
+        ],
+        "metallic": 0.9,
+        "roughness": 0.25,
+        "alpha": 1.0
+      },
+      {
+        "id": 3,
+        "name": "NavyCotton",
+        "base_color": [
+          0.1,
+          0.15,
+          0.26,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.85,
+        "alpha": 1.0
+      },
+      {
+        "id": 4,
+        "name": "WarmLanternGlass",
+        "base_color": [
+          0.95,
+          0.85,
+          0.55,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.15,
+        "alpha": 0.75
+      }
+    ],
+    "parts": [
+      {
+        "id": 1,
+        "name": "StonePlinth",
+        "parent_id": null,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.24,
+          "depth": 0.24,
+          "height": 0.026
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.013
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "PlinthStep",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.18,
+          "depth": 0.18,
+          "height": 0.02
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.021499999
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "LowerShaft",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Cylinder",
+          "radius_top": 0.044,
+          "radius_bottom": 0.054,
+          "height": 0.050446104,
+          "segments": 8
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.05522305
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": []
+      },
+      {
+        "id": 4,
+        "name": "ShaftRing",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Cylinder",
+          "radius_top": 0.056,
+          "radius_bottom": 0.056,
+          "height": 0.018,
+          "segments": 8
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.0879461
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": []
+      },
+      {
+        "id": 5,
+        "name": "UpperShaft",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Cylinder",
+          "radius_top": 0.04,
+          "radius_bottom": 0.044,
+          "height": 0.050446104,
+          "segments": 8
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.12066916
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": []
+      },
+      {
+        "id": 6,
+        "name": "FireboxPlatform",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.19,
+          "depth": 0.19,
+          "height": 0.024
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.15639222
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "name": "LanternGlowCore",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.072,
+          "depth": 0.072,
+          "height": 0.08916916
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.2114768
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 4,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": []
+      },
+      {
+        "id": 8,
+        "name": "Post_FL",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.016,
+          "depth": 0.016,
+          "height": 0.08916916
+        },
+        "transform": {
+          "position": [
+            -0.078,
+            -0.078,
+            0.2114768
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": []
+      },
+      {
+        "id": 9,
+        "name": "Post_FR",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.016,
+          "depth": 0.016,
+          "height": 0.08916916
+        },
+        "transform": {
+          "position": [
+            0.078,
+            -0.078,
+            0.2114768
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": []
+      },
+      {
+        "id": 10,
+        "name": "Post_RL",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.016,
+          "depth": 0.016,
+          "height": 0.08916916
+        },
+        "transform": {
+          "position": [
+            -0.078,
+            0.078,
+            0.2114768
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": []
+      },
+      {
+        "id": 11,
+        "name": "Post_RR",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.016,
+          "depth": 0.016,
+          "height": 0.08916916
+        },
+        "transform": {
+          "position": [
+            0.078,
+            0.078,
+            0.2114768
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": []
+      },
+      {
+        "id": 12,
+        "name": "PagodaEaves",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.24,
+          "depth": 0.24,
+          "height": 0.016
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.26256135
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.004,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "name": "PagodaRoof",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Cone",
+          "radius_bottom": 0.175,
+          "height": 0.074307635,
+          "segments": 4
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.30621517
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.38268346,
+            0.9238795
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": []
+      },
+      {
+        "id": 14,
+        "name": "RoofFinial",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Sphere",
+          "radius": 0.018,
+          "rings": 10,
+          "segments": 16
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.361369
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "GroundContact": {
+          "part_id": 1
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "protocol_version": 1,
+  "request_id": "test_dick_mix",
+  "mode": "headless",
+  "export_profile": "prototype_engine_importable",
+  "complexity_budget": {
+    "max_parts": 32,
+    "max_evaluated_vertices": 15000,
+    "max_evaluated_faces": 15000,
+    "max_array_instances": 16,
+    "max_subdivision_level": 2,
+    "max_execution_ms": 15000
+  },
+  "output_paths": {
+    "blend_path": "generated/test_dick_mix.blend",
+    "glb_path": "generated/test_dick_mix.glb",
+    "preview_path": "generated/test_dick_mix.png"
+  },
+  "scene_plan": {
+    "plan_version": 1,
+    "asset_name": "test_dick_mix",
+    "category": "Prop",
+    "style": "CleanModern",
+    "materials": [
+      {
+        "id": 1,
+        "name": "PineWood",
+        "base_color": [
+          0.56,
+          0.4,
+          0.21,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "alpha": 1.0
+      },
+      {
+        "id": 2,
+        "name": "MatteBlack",
+        "base_color": [
+          0.08,
+          0.08,
+          0.09,
+          1.0
+        ],
+        "metallic": 0.9,
+        "roughness": 0.25,
+        "alpha": 1.0
+      },
+      {
+        "id": 3,
+        "name": "NavyCotton",
+        "base_color": [
+          0.1,
+          0.15,
+          0.26,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.85,
+        "alpha": 1.0
+      },
+      {
+        "id": 4,
+        "name": "WarmLanternGlass",
+        "base_color": [
+          0.95,
+          0.85,
+          0.55,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.15,
+        "alpha": 0.75
+      }
+    ],
+    "parts": [
+      {
+        "id": 1,
+        "name": "ChaliceFoot",
+        "parent_id": null,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Cylinder",
+          "radius_top": 0.028,
+          "radius_bottom": 0.068,
+          "height": 0.032,
+          "segments": 24
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.016
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "ChaliceStem",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Cylinder",
+          "radius_top": 0.016,
+          "radius_bottom": 0.014,
+          "height": 0.22149375,
+          "segments": 18
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.12524688
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "ChaliceBowlFloor",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Cylinder",
+          "radius_top": 0.034,
+          "radius_bottom": 0.022,
+          "height": 0.014,
+          "segments": 28
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.24149376
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "ChaliceBowl",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.14,
+          "depth": 0.14,
+          "height": 0.24968305
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.3718353
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "GroundContact": {
+          "part_id": 1
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 4,
+          "supporter_part_id": 3
+        }
+      }
+    ]
+  }
+}

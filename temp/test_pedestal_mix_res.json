@@ -1,0 +1,47 @@
+{
+  "protocol_version": 1,
+  "request_id": "test_pedestal_mix",
+  "status": "success",
+  "blender_version": "3.6.23",
+  "execution_ms": 1652,
+  "part_diagnostics": [
+    {
+      "part_id": 1,
+      "name": "PedestalPlinth",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 2,
+      "name": "PedestalCollar",
+      "vertex_count": 48,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 3,
+      "name": "PedestalShaft",
+      "vertex_count": 48,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 4,
+      "name": "PedestalCapital",
+      "vertex_count": 56,
+      "face_count": 30,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "error": null,
+  "warnings": []
+}

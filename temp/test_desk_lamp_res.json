@@ -1,0 +1,65 @@
+{
+  "protocol_version": 1,
+  "request_id": "test_desk_lamp",
+  "status": "success",
+  "blender_version": "3.6.23",
+  "execution_ms": 1592,
+  "part_diagnostics": [
+    {
+      "part_id": 1,
+      "name": "DeskBase",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 2,
+      "name": "LampPost",
+      "vertex_count": 32,
+      "face_count": 18,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 3,
+      "name": "ElbowJoint",
+      "vertex_count": 146,
+      "face_count": 160,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 4,
+      "name": "CantileverArm",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 5,
+      "name": "TaskShade",
+      "vertex_count": 112,
+      "face_count": 112,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 6,
+      "name": "TaskBulb",
+      "vertex_count": 146,
+      "face_count": 160,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "error": null,
+  "warnings": []
+}

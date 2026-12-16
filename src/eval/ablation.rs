@@ -1,4 +1,5 @@
-use crate::dataset::parametric::{spec_to_scene_plan, AssetSpec};
+use crate::dataset::parametric::{spec_to_scene_plan, AssetSpec, PartPrimitive};
+use crate::neural::inference::clamp_dims_for_category;
 use crate::neural::model::NeuroPlannerModel;
 use crate::neural::tokenizer::{WordTokenizer, MAX_SEQ_LEN, NGRAM_BUCKETS};
 use crate::schema::{Constraint, ObjectCategory};
@@ -76,6 +77,9 @@ pub fn evaluate_all_splits(dataset_dir: &str, ckpt_dir: &str) -> Result<Vec<Spli
         let pred_woods: Vec<i64> = out.wood_logits.argmax(1).reshape([n]).to_data().try_to_vec().unwrap();
         let pred_accs: Vec<i64> = out.accent_logits.argmax(1).reshape([n]).to_data().try_to_vec().unwrap();
         let pred_cush: Vec<i64> = out.cushion_logits.argmax(1).reshape([n]).to_data().try_to_vec().unwrap();
+        let pred_bp: Vec<i64> = out.base_prim_logits.argmax(1).reshape([n]).to_data().try_to_vec().unwrap();
+        let pred_mp: Vec<i64> = out.body_prim_logits.argmax(1).reshape([n]).to_data().try_to_vec().unwrap();
+        let pred_tp: Vec<i64> = out.top_prim_logits.argmax(1).reshape([n]).to_data().try_to_vec().unwrap();
         let pred_dims: Vec<f32> = out.dims_pred.to_data().try_to_vec().unwrap();
 
         let (mut cat_ok, mut var_ok, mut wood_ok) = (0usize, 0usize, 0usize);
@@ -83,11 +87,7 @@ pub fn evaluate_all_splits(dataset_dir: &str, ckpt_dir: &str) -> Result<Vec<Spli
         let mut mae_cm_sum = 0.0f32;
 
         for (i, rec) in records.iter().enumerate() {
-            let gt_cat = match rec.spec.category {
-                ObjectCategory::Chair => 0,
-                ObjectCategory::Table => 1,
-                _ => 2,
-            };
+            let gt_cat = rec.spec.category.to_index() as i64;
             if pred_cats[i] == gt_cat { cat_ok += 1; }
             if pred_vars[i] == (rec.spec.variant_idx % 3) as i64 { var_ok += 1; }
             if pred_woods[i] == rec.spec.wood_idx as i64 { wood_ok += 1; }
@@ -102,13 +102,12 @@ pub fn evaluate_all_splits(dataset_dir: &str, ckpt_dir: &str) -> Result<Vec<Spli
             let dh = (raw_h - rec.spec.height).abs() * 100.0;
             mae_cm_sum += (dw + dd + dh) / 3.0;
 
-            let pred_category = match pred_cats[i] {
-                0 => ObjectCategory::Chair,
-                1 => ObjectCategory::Table,
-                _ => ObjectCategory::Cabinet,
-            };
+            let pred_category = ObjectCategory::from_index(pred_cats[i].max(0) as usize);
             let var_idx = pred_vars[i].clamp(0, 2) as usize;
             let sh_cnt = (pred_shelves[i].clamp(0, 2) + 2) as usize;
+            let bp = PartPrimitive::from_index(pred_bp[i].max(0) as usize);
+            let mp = PartPrimitive::from_index(pred_mp[i].max(0) as usize);
+            let tp = PartPrimitive::from_index(pred_tp[i].max(0) as usize);
 
             // Config A: Pure Neural (No Spatial Constraint Solver)
             let raw_spec = AssetSpec {
@@ -122,6 +121,9 @@ pub fn evaluate_all_splits(dataset_dir: &str, ckpt_dir: &str) -> Result<Vec<Spli
                 height: raw_h,
                 splay_deg: raw_splay,
                 has_cushion: pred_cush[i] == 1,
+                base_prim: bp,
+                body_prim: mp,
+                top_prim: tp,
             };
             let raw_plan = spec_to_scene_plan(&raw_spec, "ablation_a");
             let has_unsolved_anchors = raw_plan
@@ -141,23 +143,29 @@ pub fn evaluate_all_splits(dataset_dir: &str, ckpt_dir: &str) -> Result<Vec<Spli
                 && spatial::resolve_scene_constraints(&mut unclamped_plan).is_ok()
                 && semantic::validate_semantic(&unclamped_plan).is_ok()
                 && raw_spec.splay_deg >= 0.0
-                && raw_spec.width >= 0.38
+                && raw_spec.width >= 0.14
+                && raw_spec.depth >= 0.14
+                && raw_spec.height >= 0.20
             {
                 unclamped_ok += 1;
             }
 
             // Config C: Full NeuroForge-3D (Bounded Neural + Spatial Solver + 4-Stage Validator)
+            let (bw, bd, bh, bsplay) = clamp_dims_for_category(pred_category, raw_w, raw_d, raw_h, raw_splay);
             let bounded_spec = AssetSpec {
                 category: pred_category,
                 variant_idx: var_idx,
                 shelf_count: sh_cnt,
                 wood_idx: pred_woods[i].clamp(0, 4) as usize,
                 accent_idx: pred_accs[i].clamp(0, 3) as usize,
-                width: raw_w.clamp(0.40, 1.85),
-                depth: raw_d.clamp(0.34, 1.05),
-                height: raw_h.clamp(0.40, 1.60),
-                splay_deg: raw_splay.clamp(0.0, 10.0),
+                width: bw,
+                depth: bd,
+                height: bh,
+                splay_deg: bsplay,
                 has_cushion: pred_cush[i] == 1,
+                base_prim: bp,
+                body_prim: mp,
+                top_prim: tp,
             };
             let mut full_plan = spec_to_scene_plan(&bounded_spec, "ablation_c");
             if structural::validate_structural(&full_plan).is_ok()

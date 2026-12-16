@@ -2,6 +2,9 @@ use crate::schema::{ObjectCategory, ScenePlan};
 use crate::spatial::hierarchy::compute_world_poses;
 
 pub fn validate_semantic(plan: &ScenePlan) -> Result<(), String> {
+    if plan.parts.is_empty() {
+        return Err("ScenePlan contains zero parts".into());
+    }
     let poses = compute_world_poses(&plan.parts);
 
     match plan.category {
@@ -27,23 +30,32 @@ pub fn validate_semantic(plan: &ScenePlan) -> Result<(), String> {
             if leg_count < 3 {
                 return Err(format!("Table requires >= 3 legs, found {}", leg_count));
             }
-            let top_z = poses[&top.id].0[2];
-            if top_z < 0.35 {
-                return Err(format!("TableTop height {:.2}m is unrealistically low", top_z));
+            if poses[&top.id].0[2] < 0.35 {
+                return Err("TableTop height unrealistically low".into());
             }
         }
-        ObjectCategory::Cabinet => {
-            let door_count = plan.parts.iter().filter(|p| p.name.starts_with("Door_")).count();
-            let shelf_count = plan.parts.iter().filter(|p| p.name.starts_with("Shelf_")).count();
+        ObjectCategory::Cabinet | ObjectCategory::Shelf => {
+            let shelf_count = plan.parts.iter().filter(|p| p.name.contains("Shelf")).count();
             let drawer_count = plan.parts.iter().filter(|p| p.name.starts_with("Drawer_")).count();
-            let valid_enclosed = door_count >= 1 && shelf_count >= 1;
-            let valid_bookshelf = shelf_count >= 2;
-            let valid_chest = drawer_count >= 2;
-            if !valid_enclosed && !valid_bookshelf && !valid_chest {
-                return Err("Cabinet must be a door+shelf cabinet, multi-shelf bookcase, or drawer chest".into());
+            if shelf_count < 2 && drawer_count < 2 {
+                return Err("Cabinet/Shelf requires >= 2 shelves or drawers".into());
             }
         }
-        _ => {}
+        ObjectCategory::Chest => {
+            if !plan.parts.iter().any(|p| p.name.contains("Lid") || p.name.contains("Arch")) {
+                return Err("Chest missing top lid assembly".into());
+            }
+        }
+        ObjectCategory::Lamp | ObjectCategory::Lantern => {
+            if plan.parts.len() < 3 {
+                return Err("Lamp/Lantern requires base, body/guard, and shade/cap".into());
+            }
+        }
+        _ => {
+            if plan.parts.len() < 2 {
+                return Err(format!("{:?} requires multi-part structure", plan.category));
+            }
+        }
     }
     Ok(())
 }

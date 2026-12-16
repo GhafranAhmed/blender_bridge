@@ -1,13 +1,14 @@
 mod bridge;
 mod compiler;
 mod dataset;
+mod env;
 mod eval;
 mod neural;
 mod planner;
+mod rig;
 mod schema;
 mod spatial;
 mod validator;
-mod env;
 
 use dataset::parametric::{spec_to_scene_plan, AssetSpec, PartPrimitive};
 use schema::{ObjectCategory, OutputPaths};
@@ -142,6 +143,22 @@ fn main() {
             let out_name = args.get(3).map(|s| s.as_str()).unwrap_or("medieval_castle");
             if let Err(e) = crate::env::generate_environment_from_prompt(prompt, "checkpoints/v2", out_name) {
                 eprintln!("Environment Error: {}", e);
+            }
+        }
+        "rig" => {
+            let prompt = args.get(2).map(|s| s.as_str())
+                .unwrap_or("an armored medieval knight warrior with broadsword and shield");
+            let out_name = args.get(3).map(|s| s.as_str()).unwrap_or("rigged_knight");
+            if let Err(e) = crate::rig::generate_rigged_character_from_prompt(prompt, out_name) {
+                eprintln!("Rigging Error: {}", e);
+            }
+        }
+        "world" => {
+            let prompt = args.get(2).map(|s| s.as_str())
+                .unwrap_or("a grand medieval stone castle populated with knight guards, dire wolf and furnished courtyard");
+            let out_name = args.get(3).map(|s| s.as_str()).unwrap_or("living_castle_world");
+            if let Err(e) = crate::env::generate_living_world_from_prompt(prompt, "checkpoints/v2", out_name) {
+                eprintln!("World Error: {}", e);
             }
         }
         "eval" | _ => {

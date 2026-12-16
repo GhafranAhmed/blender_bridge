@@ -1,0 +1,1154 @@
+{
+  "protocol_version": 1,
+  "request_id": "wolf_rigged",
+  "fps": 24,
+  "output_paths": {
+    "blend_path": "generated/wolf_rigged.blend",
+    "glb_path": "generated/wolf_rigged.glb",
+    "preview_path": "generated/wolf_rigged.png"
+  },
+  "plan": {
+    "plan_version": 1,
+    "asset_name": "wolf_rigged",
+    "category": "Prop",
+    "style": "Stylized",
+    "materials": [
+      {
+        "id": 1,
+        "name": "WolfSlateFur",
+        "base_color": [
+          0.22,
+          0.24,
+          0.27,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.88,
+        "alpha": 1.0
+      },
+      {
+        "id": 2,
+        "name": "SilverUnderbellyFur",
+        "base_color": [
+          0.56,
+          0.58,
+          0.62,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.85,
+        "alpha": 1.0
+      },
+      {
+        "id": 3,
+        "name": "AmberEyeGlow",
+        "base_color": [
+          0.96,
+          0.65,
+          0.14,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.15,
+        "alpha": 1.0
+      }
+    ],
+    "parts": [
+      {
+        "id": 1,
+        "name": "HipBody",
+        "parent_id": null,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.28,
+          "depth": 0.42,
+          "height": 0.26
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.2,
+            0.55
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.012,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "ChestBody",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.32,
+          "depth": 0.44,
+          "height": 0.3
+        },
+        "transform": {
+          "position": [
+            0.0,
+            -0.4,
+            0.02
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.012,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "WolfHead",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.22,
+          "depth": 0.24,
+          "height": 0.22
+        },
+        "transform": {
+          "position": [
+            0.0,
+            -0.741,
+            0.17
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.012,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "WolfSnout",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.12,
+          "depth": 0.18,
+          "height": 0.11
+        },
+        "transform": {
+          "position": [
+            0.0,
+            -0.952,
+            0.13
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.012,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "name": "WolfTail",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.08,
+          "depth": 0.42,
+          "height": 0.08
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.421,
+            0.04
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.012,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "name": "FrontLeg_L",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.085,
+          "depth": 0.095,
+          "height": 0.44
+        },
+        "transform": {
+          "position": [
+            -0.11,
+            -0.46,
+            -0.33
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.012,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "name": "FrontLeg_R",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.085,
+          "depth": 0.095,
+          "height": 0.44
+        },
+        "transform": {
+          "position": [
+            0.11,
+            -0.46,
+            -0.33
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.012,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "name": "BackLeg_L",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.085,
+          "depth": 0.105,
+          "height": 0.44
+        },
+        "transform": {
+          "position": [
+            -0.1,
+            0.04,
+            -0.33
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.012,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "name": "BackLeg_R",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.085,
+          "depth": 0.105,
+          "height": 0.44
+        },
+        "transform": {
+          "position": [
+            0.1,
+            0.04,
+            -0.33
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.012,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "name": "Eye_L",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Sphere",
+          "radius": 0.022,
+          "rings": 8,
+          "segments": 10
+        },
+        "transform": {
+          "position": [
+            -0.065,
+            -0.882,
+            0.21
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 3,
+        "uv_mode": "BoxProject",
+        "modifiers": []
+      },
+      {
+        "id": 11,
+        "name": "Eye_R",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Sphere",
+          "radius": 0.022,
+          "rings": 8,
+          "segments": 10
+        },
+        "transform": {
+          "position": [
+            0.065,
+            -0.882,
+            0.21
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 3,
+        "uv_mode": "BoxProject",
+        "modifiers": []
+      }
+    ],
+    "constraints": [
+      {
+        "GroundContact": {
+          "part_id": 6
+        }
+      },
+      {
+        "GroundContact": {
+          "part_id": 7
+        }
+      },
+      {
+        "GroundContact": {
+          "part_id": 8
+        }
+      },
+      {
+        "GroundContact": {
+          "part_id": 9
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 2,
+          "supporter_part_id": 1
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 3,
+          "supporter_part_id": 2
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 4,
+          "supporter_part_id": 3
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 6,
+          "supporter_part_id": 2
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 7,
+          "supporter_part_id": 2
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 8,
+          "supporter_part_id": 1
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 9,
+          "supporter_part_id": 1
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 10,
+          "supporter_part_id": 3
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 11,
+          "supporter_part_id": 3
+        }
+      }
+    ]
+  },
+  "rig": {
+    "rig_name": "wolf_rigged_Rig",
+    "bones": [
+      {
+        "name": "Root",
+        "parent": null,
+        "head": [
+          0.0,
+          0.2,
+          0.55
+        ],
+        "tail": [
+          0.0,
+          -0.02,
+          0.56
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "SpineFront",
+        "parent": "Root",
+        "head": [
+          0.0,
+          -0.02,
+          0.56
+        ],
+        "tail": [
+          0.0,
+          -0.4,
+          0.6
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "Head",
+        "parent": "SpineFront",
+        "head": [
+          0.0,
+          -0.4,
+          0.62
+        ],
+        "tail": [
+          0.0,
+          -0.78,
+          0.72
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "Tail",
+        "parent": "Root",
+        "head": [
+          0.0,
+          0.41,
+          0.58
+        ],
+        "tail": [
+          0.0,
+          0.82,
+          0.6
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "FrontLeg_L",
+        "parent": "SpineFront",
+        "head": [
+          -0.11,
+          -0.26,
+          0.44
+        ],
+        "tail": [
+          -0.11,
+          -0.26,
+          0.0
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "FrontLeg_R",
+        "parent": "SpineFront",
+        "head": [
+          0.11,
+          -0.26,
+          0.44
+        ],
+        "tail": [
+          0.11,
+          -0.26,
+          0.0
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "BackLeg_L",
+        "parent": "Root",
+        "head": [
+          -0.1,
+          0.24,
+          0.44
+        ],
+        "tail": [
+          -0.1,
+          0.24,
+          0.0
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "BackLeg_R",
+        "parent": "Root",
+        "head": [
+          0.1,
+          0.24,
+          0.44
+        ],
+        "tail": [
+          0.1,
+          0.24,
+          0.0
+        ],
+        "roll_deg": 0.0
+      }
+    ],
+    "bindings": [
+      {
+        "part_id": 1,
+        "bone_name": "Root"
+      },
+      {
+        "part_id": 2,
+        "bone_name": "SpineFront"
+      },
+      {
+        "part_id": 3,
+        "bone_name": "Head"
+      },
+      {
+        "part_id": 4,
+        "bone_name": "Head"
+      },
+      {
+        "part_id": 5,
+        "bone_name": "Tail"
+      },
+      {
+        "part_id": 6,
+        "bone_name": "FrontLeg_L"
+      },
+      {
+        "part_id": 7,
+        "bone_name": "FrontLeg_R"
+      },
+      {
+        "part_id": 8,
+        "bone_name": "BackLeg_L"
+      },
+      {
+        "part_id": 9,
+        "bone_name": "BackLeg_R"
+      },
+      {
+        "part_id": 10,
+        "bone_name": "Head"
+      },
+      {
+        "part_id": 11,
+        "bone_name": "Head"
+      }
+    ]
+  },
+  "clips": [
+    {
+      "name": "Idle",
+      "frame_start": 1,
+      "frame_end": 49,
+      "tracks": [
+        {
+          "bone_name": "Head",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                -8.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 25,
+              "rotation_deg": [
+                -6.0,
+                0.0,
+                10.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 49,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                -8.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "bone_name": "Tail",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                8.0,
+                0.0,
+                -24.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 25,
+              "rotation_deg": [
+                12.0,
+                0.0,
+                24.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 49,
+              "rotation_deg": [
+                8.0,
+                0.0,
+                -24.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Walk",
+      "frame_start": 1,
+      "frame_end": 25,
+      "tracks": [
+        {
+          "bone_name": "FrontLeg_L",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                34.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 13,
+              "rotation_deg": [
+                -34.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 25,
+              "rotation_deg": [
+                34.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "bone_name": "FrontLeg_R",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                -34.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 13,
+              "rotation_deg": [
+                34.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 25,
+              "rotation_deg": [
+                -34.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "bone_name": "BackLeg_L",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                -34.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 13,
+              "rotation_deg": [
+                34.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 25,
+              "rotation_deg": [
+                -34.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "bone_name": "BackLeg_R",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                34.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 13,
+              "rotation_deg": [
+                -34.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 25,
+              "rotation_deg": [
+                34.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Attack",
+      "frame_start": 1,
+      "frame_end": 33,
+      "tracks": [
+        {
+          "bone_name": "Root",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 16,
+              "rotation_deg": [
+                -22.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                -0.18,
+                0.16
+              ]
+            },
+            {
+              "frame": 33,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "bone_name": "Head",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 16,
+              "rotation_deg": [
+                18.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 33,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

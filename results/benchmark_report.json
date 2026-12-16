@@ -13,7 +13,7 @@
       "pure_neural_pass_pct": 82.48096,
       "unclamped_solver_pass_pct": 49.83678,
       "neuro_symbolic_pass_pct": 100.0,
-      "avg_latency_ms": 0.09014646
+      "avg_latency_ms": 0.08448944
     },
     {
       "split_name": "test_attr",
@@ -25,7 +25,7 @@
       "pure_neural_pass_pct": 75.01964,
       "unclamped_solver_pass_pct": 52.238808,
       "neuro_symbolic_pass_pct": 100.0,
-      "avg_latency_ms": 0.07213127
+      "avg_latency_ms": 0.066238806
     },
     {
       "split_name": "test_param",
@@ -37,7 +37,7 @@
       "pure_neural_pass_pct": 73.126144,
       "unclamped_solver_pass_pct": 57.83059,
       "neuro_symbolic_pass_pct": 100.0,
-      "avg_latency_ms": 0.063831136
+      "avg_latency_ms": 0.06574558
     },
     {
       "split_name": "test_lang",
@@ -49,7 +49,7 @@
       "pure_neural_pass_pct": 79.00332,
       "unclamped_solver_pass_pct": 57.607975,
       "neuro_symbolic_pass_pct": 100.0,
-      "avg_latency_ms": 0.070584424
+      "avg_latency_ms": 0.06638103
     }
   ]
 }

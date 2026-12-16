@@ -1,7 +1,8 @@
 import os
+import math
 import bpy
 import bmesh
-from mathutils import Vector
+from mathutils import Vector, Euler
 
 
 def inspect_mesh(part_id, obj):
@@ -159,13 +160,101 @@ def _export_selected_glb(filepath, objs, with_materials=True):
         export_materials="EXPORT" if with_materials else "NONE",
     )
 
+def _export_selected_fbx(filepath, objs, with_armature=False):
+    try:
+        bpy.ops.file.pack_all()
+    except Exception:
+        pass
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.export_scene.fbx(
+        filepath=os.path.abspath(filepath),
+        use_selection=True,
+        apply_scale_options="FBX_SCALE_UNITS",
+        object_types={"ARMATURE", "MESH", "EMPTY"} if with_armature else {"MESH", "EMPTY"},
+        use_mesh_modifiers=True,
+        mesh_smooth_type="FACE",
+        add_leaf_bones=False,
+        bake_anim=with_armature,
+        bake_anim_use_all_actions=with_armature,
+        bake_anim_use_nla_strips=with_armature,
+        bake_anim_force_startend_keying=with_armature,
+        path_mode="COPY",
+        embed_textures=True,
+    )
+
+def render_studio_preview(scene, mesh_objs, preview_path, resolution=512, lens=42.0, cam_dir=(1.55, -1.65, 1.05)):
+    os.makedirs(os.path.dirname(os.path.abspath(preview_path)), exist_ok=True)
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 16
+    scene.cycles.use_adaptive_sampling = True
+    try:
+        scene.cycles.use_denoising = True
+    except Exception:
+        pass
+    scene.render.resolution_x = resolution
+    scene.render.resolution_y = resolution
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.filepath = os.path.abspath(preview_path)
+
+    world = bpy.data.worlds.get("StudioWorld") or bpy.data.worlds.new("StudioWorld")
+    scene.world = world
+    world.use_nodes = True
+    bg = world.node_tree.nodes.get("Background")
+    if bg:
+        bg.inputs["Color"].default_value = (0.74, 0.77, 0.82, 1.0)
+        bg.inputs["Strength"].default_value = 0.85
+
+    key_data = bpy.data.lights.new(name="StudioKeySun", type="SUN")
+    key_data.energy = 2.6
+    key_data.angle = math.radians(12.0)
+    key_obj = bpy.data.objects.new("StudioKeySun", key_data)
+    scene.collection.objects.link(key_obj)
+    key_obj.rotation_euler = Euler((math.radians(48.0), math.radians(18.0), math.radians(-35.0)), "XYZ")
+
+    fill_data = bpy.data.lights.new(name="StudioFillSun", type="SUN")
+    fill_data.energy = 1.1
+    fill_data.color = (0.85, 0.92, 1.0)
+    fill_obj = bpy.data.objects.new("StudioFillSun", fill_data)
+    scene.collection.objects.link(fill_obj)
+    fill_obj.rotation_euler = Euler((math.radians(60.0), math.radians(-25.0), math.radians(145.0)), "XYZ")
+
+    center, max_dim = _compute_scene_bounds(mesh_objs)
+    scale = max_dim / 0.78
+
+    cam_data = bpy.data.cameras.new("PreviewCam")
+    cam_data.lens = lens
+    cam_data.clip_start = 0.01
+    cam_data.clip_end = 500.0
+    cam_obj = bpy.data.objects.new("PreviewCam", cam_data)
+    scene.collection.objects.link(cam_obj)
+    scene.camera = cam_obj
+
+    cam_obj.location = center + Vector((cam_dir[0] * scale, cam_dir[1] * scale, cam_dir[2] * scale))
+    direction = center - cam_obj.location
+    cam_obj.rotation_quaternion = direction.to_track_quat("-Z", "Y")
+
+    bpy.ops.render.render(write_still=True)
+
+    bpy.data.objects.remove(cam_obj, do_unlink=True)
+    bpy.data.cameras.remove(cam_data)
+    bpy.data.objects.remove(key_obj, do_unlink=True)
+    bpy.data.lights.remove(key_data)
+    bpy.data.objects.remove(fill_obj, do_unlink=True)
+    bpy.data.lights.remove(fill_data)    
+
 
 def export_all_outputs(out_paths, obj_map=None, production=False):
     for p in out_paths.values():
         os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
 
-    # 1. Clean Studio Workbench Preview Render (zero shadow-acne on legacy iGPU)
     scene = bpy.context.scene
+    mesh_objs = list(obj_map.values()) if obj_map else [o for o in scene.objects if o.type == "MESH"]
+    render_studio_preview(scene, mesh_objs, out_paths["preview_path"], resolution=512, lens=42.0)
     scene.render.engine = "BLENDER_WORKBENCH"
     scene.render.resolution_x = 512
     scene.render.resolution_y = 512
@@ -199,18 +288,20 @@ def export_all_outputs(out_paths, obj_map=None, production=False):
     bpy.ops.render.render(write_still=True)
     bpy.data.objects.remove(cam_obj, do_unlink=True)
 
-    # 2. Export Master .blend and Clean Non-Overlapping .glb Files
+   # 2. Export Master .blend, .glb, and Unity/Unreal .fbx Files
     glb_base = os.path.abspath(out_paths["glb_path"])
+    stem, ext = os.path.splitext(glb_base)
     if production and obj_map:
         lod0_objs, lod1_objs, lod2_objs, col_objs = _build_lods_and_colliders(obj_map)
         bpy.context.view_layer.update()
         bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(out_paths["blend_path"]))
 
-        stem, ext = os.path.splitext(glb_base)
         _export_selected_glb(glb_base, lod0_objs, with_materials=True)
         _export_selected_glb(f"{stem}_LOD1{ext}", lod1_objs, with_materials=True)
         _export_selected_glb(f"{stem}_LOD2{ext}", lod2_objs, with_materials=True)
         _export_selected_glb(f"{stem}_colliders{ext}", col_objs, with_materials=False)
+        _export_selected_fbx(f"{stem}.fbx", lod0_objs, with_armature=False)
+        _export_selected_fbx(f"{stem}_colliders.fbx", col_objs, with_armature=False)
     else:
         bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(out_paths["blend_path"]))
         bpy.ops.export_scene.gltf(
@@ -218,3 +309,5 @@ def export_all_outputs(out_paths, obj_map=None, production=False):
             export_format="GLB",
             export_apply=True,
         )
+        if mesh_objs:
+            _export_selected_fbx(f"{stem}.fbx", mesh_objs, with_armature=False)

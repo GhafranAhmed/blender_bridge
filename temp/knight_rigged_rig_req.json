@@ -1,0 +1,1446 @@
+{
+  "protocol_version": 1,
+  "request_id": "knight_rigged",
+  "fps": 24,
+  "output_paths": {
+    "blend_path": "generated/knight_rigged.blend",
+    "glb_path": "generated/knight_rigged.glb",
+    "preview_path": "generated/knight_rigged.png"
+  },
+  "plan": {
+    "plan_version": 1,
+    "asset_name": "knight_rigged",
+    "category": "Prop",
+    "style": "Stylized",
+    "materials": [
+      {
+        "id": 1,
+        "name": "PlateSteel",
+        "base_color": [
+          0.58,
+          0.62,
+          0.68,
+          1.0
+        ],
+        "metallic": 0.88,
+        "roughness": 0.3,
+        "alpha": 1.0
+      },
+      {
+        "id": 2,
+        "name": "CrimsonTunicFabric",
+        "base_color": [
+          0.52,
+          0.1,
+          0.12,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.84,
+        "alpha": 1.0
+      },
+      {
+        "id": 3,
+        "name": "WarmBrassTrim",
+        "base_color": [
+          0.82,
+          0.64,
+          0.24,
+          1.0
+        ],
+        "metallic": 0.9,
+        "roughness": 0.28,
+        "alpha": 1.0
+      },
+      {
+        "id": 4,
+        "name": "DarkLeather",
+        "base_color": [
+          0.16,
+          0.1,
+          0.06,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.72,
+        "alpha": 1.0
+      },
+      {
+        "id": 5,
+        "name": "OakShieldWood",
+        "base_color": [
+          0.34,
+          0.21,
+          0.11,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.62,
+        "alpha": 1.0
+      }
+    ],
+    "parts": [
+      {
+        "id": 1,
+        "name": "Pelvis",
+        "parent_id": null,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.36,
+          "depth": 0.22,
+          "height": 0.18
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.86
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 2,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.008,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Torso",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.42,
+          "depth": 0.25,
+          "height": 0.46
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.31
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.008,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "HelmetHead",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Cylinder",
+          "radius_top": 0.115,
+          "radius_bottom": 0.125,
+          "height": 0.26,
+          "segments": 16
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.68
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "HelmetCrest",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.03,
+          "depth": 0.22,
+          "height": 0.08
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.851
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 3,
+        "uv_mode": "BoxProject",
+        "modifiers": []
+      },
+      {
+        "id": 5,
+        "name": "UpperArm_L",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.11,
+          "depth": 0.11,
+          "height": 0.3
+        },
+        "transform": {
+          "position": [
+            -0.285,
+            0.0,
+            0.37
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.008,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "name": "UpperArm_R",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.11,
+          "depth": 0.11,
+          "height": 0.3
+        },
+        "transform": {
+          "position": [
+            0.285,
+            0.0,
+            0.37
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.008,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "name": "Forearm_L",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.1,
+          "depth": 0.1,
+          "height": 0.28
+        },
+        "transform": {
+          "position": [
+            -0.285,
+            0.0,
+            0.075
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 4,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.008,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "name": "Forearm_R",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.1,
+          "depth": 0.1,
+          "height": 0.28
+        },
+        "transform": {
+          "position": [
+            0.285,
+            0.0,
+            0.075
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 4,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.008,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "name": "BroadSword",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.032,
+          "depth": 0.72,
+          "height": 0.075
+        },
+        "transform": {
+          "position": [
+            0.285,
+            -0.37,
+            -0.02
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 3,
+        "uv_mode": "BoxProject",
+        "modifiers": []
+      },
+      {
+        "id": 10,
+        "name": "KiteShield",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.038,
+          "depth": 0.34,
+          "height": 0.48
+        },
+        "transform": {
+          "position": [
+            -0.365,
+            -0.04,
+            0.09
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 5,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.008,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "name": "Leg_L",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.13,
+          "depth": 0.14,
+          "height": 0.78
+        },
+        "transform": {
+          "position": [
+            -0.11,
+            0.0,
+            -0.47
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 4,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.008,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "name": "Leg_R",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.13,
+          "depth": 0.14,
+          "height": 0.78
+        },
+        "transform": {
+          "position": [
+            0.11,
+            0.0,
+            -0.47
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 4,
+        "uv_mode": "BoxProject",
+        "modifiers": [
+          {
+            "type": "Bevel",
+            "width": 0.008,
+            "segments": 2,
+            "angle_limit_deg": 30.0
+          },
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "GroundContact": {
+          "part_id": 11
+        }
+      },
+      {
+        "GroundContact": {
+          "part_id": 12
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 2,
+          "supporter_part_id": 1
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 9,
+          "supporter_part_id": 8
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 10,
+          "supporter_part_id": 7
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 11,
+          "supporter_part_id": 1
+        }
+      },
+      {
+        "SupportRequired": {
+          "supported_part_id": 12,
+          "supporter_part_id": 1
+        }
+      }
+    ]
+  },
+  "rig": {
+    "rig_name": "knight_rigged_Rig",
+    "bones": [
+      {
+        "name": "Root",
+        "parent": null,
+        "head": [
+          0.0,
+          0.0,
+          0.78
+        ],
+        "tail": [
+          0.0,
+          0.0,
+          0.95
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "Spine",
+        "parent": "Root",
+        "head": [
+          0.0,
+          0.0,
+          0.95
+        ],
+        "tail": [
+          0.0,
+          0.0,
+          1.4
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "Head",
+        "parent": "Spine",
+        "head": [
+          0.0,
+          0.0,
+          1.41
+        ],
+        "tail": [
+          0.0,
+          0.0,
+          1.72
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "Arm_L",
+        "parent": "Spine",
+        "head": [
+          -0.285,
+          0.0,
+          1.36
+        ],
+        "tail": [
+          -0.285,
+          0.0,
+          1.08
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "Forearm_L",
+        "parent": "Arm_L",
+        "head": [
+          -0.285,
+          0.0,
+          1.07
+        ],
+        "tail": [
+          -0.285,
+          0.0,
+          0.8
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "Arm_R",
+        "parent": "Spine",
+        "head": [
+          0.285,
+          0.0,
+          1.36
+        ],
+        "tail": [
+          0.285,
+          0.0,
+          1.08
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "Forearm_R",
+        "parent": "Arm_R",
+        "head": [
+          0.285,
+          0.0,
+          1.07
+        ],
+        "tail": [
+          0.285,
+          0.0,
+          0.8
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "Leg_L",
+        "parent": "Root",
+        "head": [
+          -0.11,
+          0.0,
+          0.78
+        ],
+        "tail": [
+          -0.11,
+          0.0,
+          0.0
+        ],
+        "roll_deg": 0.0
+      },
+      {
+        "name": "Leg_R",
+        "parent": "Root",
+        "head": [
+          0.11,
+          0.0,
+          0.78
+        ],
+        "tail": [
+          0.11,
+          0.0,
+          0.0
+        ],
+        "roll_deg": 0.0
+      }
+    ],
+    "bindings": [
+      {
+        "part_id": 1,
+        "bone_name": "Root"
+      },
+      {
+        "part_id": 2,
+        "bone_name": "Spine"
+      },
+      {
+        "part_id": 3,
+        "bone_name": "Head"
+      },
+      {
+        "part_id": 4,
+        "bone_name": "Head"
+      },
+      {
+        "part_id": 5,
+        "bone_name": "Arm_L"
+      },
+      {
+        "part_id": 6,
+        "bone_name": "Arm_R"
+      },
+      {
+        "part_id": 7,
+        "bone_name": "Forearm_L"
+      },
+      {
+        "part_id": 8,
+        "bone_name": "Forearm_R"
+      },
+      {
+        "part_id": 9,
+        "bone_name": "Forearm_R"
+      },
+      {
+        "part_id": 10,
+        "bone_name": "Forearm_L"
+      },
+      {
+        "part_id": 11,
+        "bone_name": "Leg_L"
+      },
+      {
+        "part_id": 12,
+        "bone_name": "Leg_R"
+      }
+    ]
+  },
+  "clips": [
+    {
+      "name": "Idle",
+      "frame_start": 1,
+      "frame_end": 49,
+      "tracks": [
+        {
+          "bone_name": "Spine",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 25,
+              "rotation_deg": [
+                4.5,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.008
+              ]
+            },
+            {
+              "frame": 49,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "bone_name": "Arm_R",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                -18.0,
+                0.0,
+                6.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 25,
+              "rotation_deg": [
+                -24.0,
+                0.0,
+                8.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 49,
+              "rotation_deg": [
+                -18.0,
+                0.0,
+                6.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "bone_name": "Arm_L",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                -14.0,
+                0.0,
+                -8.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 25,
+              "rotation_deg": [
+                -10.0,
+                0.0,
+                -6.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 49,
+              "rotation_deg": [
+                -14.0,
+                0.0,
+                -8.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Walk",
+      "frame_start": 1,
+      "frame_end": 33,
+      "tracks": [
+        {
+          "bone_name": "Root",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                -4.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 9,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.025
+              ]
+            },
+            {
+              "frame": 17,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                4.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 25,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.025
+              ]
+            },
+            {
+              "frame": 33,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                -4.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "bone_name": "Leg_L",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                32.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 17,
+              "rotation_deg": [
+                -32.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 33,
+              "rotation_deg": [
+                32.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "bone_name": "Leg_R",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                -32.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 17,
+              "rotation_deg": [
+                32.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 33,
+              "rotation_deg": [
+                -32.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "bone_name": "Arm_L",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                -26.0,
+                0.0,
+                -6.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 17,
+              "rotation_deg": [
+                18.0,
+                0.0,
+                -6.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 33,
+              "rotation_deg": [
+                -26.0,
+                0.0,
+                -6.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "bone_name": "Arm_R",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                18.0,
+                0.0,
+                6.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 17,
+              "rotation_deg": [
+                -28.0,
+                0.0,
+                6.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 33,
+              "rotation_deg": [
+                18.0,
+                0.0,
+                6.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Attack",
+      "frame_start": 1,
+      "frame_end": 37,
+      "tracks": [
+        {
+          "bone_name": "Spine",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 13,
+              "rotation_deg": [
+                -16.0,
+                0.0,
+                22.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 23,
+              "rotation_deg": [
+                24.0,
+                0.0,
+                -26.0
+              ],
+              "location_offset": [
+                0.0,
+                -0.05,
+                0.0
+              ]
+            },
+            {
+              "frame": 37,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "bone_name": "Arm_R",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                -18.0,
+                0.0,
+                6.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 13,
+              "rotation_deg": [
+                -115.0,
+                12.0,
+                16.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 23,
+              "rotation_deg": [
+                35.0,
+                -10.0,
+                -18.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 37,
+              "rotation_deg": [
+                -18.0,
+                0.0,
+                6.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "bone_name": "Forearm_R",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                -10.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 13,
+              "rotation_deg": [
+                -38.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 23,
+              "rotation_deg": [
+                12.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 37,
+              "rotation_deg": [
+                -10.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "bone_name": "Leg_L",
+          "keyframes": [
+            {
+              "frame": 1,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 19,
+              "rotation_deg": [
+                24.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 37,
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location_offset": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

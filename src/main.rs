@@ -37,11 +37,10 @@ fn main() {
 
     match mode {
         "acceptance" => run_acceptance_suite(),
-        "dataset" => {
-            if let Err(e) = dataset::generate_synthetic_dataset(5_000, 2026_12_15, "datasets/v1") {
-                eprintln!("Dataset Error: {}", e);
-            }
-        }
+        "dataset" => match dataset::generate_synthetic_dataset(8_000, 2026_12_16, "datasets/v1") {
+            Ok(m) => println!("Generated {} validated samples across 9 architectures.", m.total_valid_samples),
+            Err(e) => eprintln!("Dataset Error: {}", e),
+        },
         "train" => {
             let start = Instant::now();
             if let Err(e) = neural::trainer::train_and_evaluate("datasets/v1", "checkpoints/v1") {
@@ -52,8 +51,9 @@ fn main() {
         }
         "generate" => {
             let prompt = args.get(2).map(|s| s.as_str())
-                .unwrap_or("a compact walnut chair with a sandwool padded cushion and curved backrest");
-            if let Err(e) = neural::inference::generate_3d_from_prompt(prompt, "checkpoints/v1", "ai_generated_asset") {
+                .unwrap_or("a tall oak open wooden bookshelf with 4 shelves");
+            let out_name = args.get(3).map(|s| s.as_str()).unwrap_or("ai_generated_asset");
+            if let Err(e) = neural::inference::generate_3d_from_prompt(prompt, "checkpoints/v1", out_name) {
                 eprintln!("Generation Error: {}", e);
             }
         }

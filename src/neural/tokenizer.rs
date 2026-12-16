@@ -4,6 +4,7 @@ use std::fs;
 use std::path::Path;
 
 pub const MAX_SEQ_LEN: usize = 20;
+pub const NGRAM_BUCKETS: usize = 128;
 pub const PAD_ID: i64 = 0;
 pub const UNK_ID: i64 = 1;
 
@@ -42,15 +43,36 @@ impl WordTokenizer {
         self.word_to_id.len()
     }
 
-    pub fn encode(&self, prompt: &str) -> (Vec<i64>, Vec<f32>) {
+    fn fnv1a_hash(bytes: &[u8]) -> usize {
+        let mut h: u32 = 2166136261;
+        for &b in bytes {
+            h ^= b as u32;
+            h = h.wrapping_mul(16777619);
+        }
+        (h as usize) % NGRAM_BUCKETS
+    }
+
+    pub fn encode(&self, prompt: &str) -> (Vec<i64>, Vec<f32>, Vec<f32>) {
         let mut ids = vec![PAD_ID; MAX_SEQ_LEN];
         let mut mask = vec![0.0f32; MAX_SEQ_LEN];
+        let mut ngrams = vec![0.0f32; NGRAM_BUCKETS];
 
-        for (i, tok) in Self::split_words(prompt).into_iter().take(MAX_SEQ_LEN).enumerate() {
-            ids[i] = *self.word_to_id.get(&tok).unwrap_or(&UNK_ID);
+        let words = Self::split_words(prompt);
+        for (i, tok) in words.iter().take(MAX_SEQ_LEN).enumerate() {
+            ids[i] = *self.word_to_id.get(tok).unwrap_or(&UNK_ID);
             mask[i] = 1.0;
         }
-        (ids, mask)
+
+        for tok in &words {
+            let padded = format!("^{}$", tok);
+            let bytes = padded.as_bytes();
+            if bytes.len() >= 3 {
+                for win in bytes.windows(3) {
+                    ngrams[Self::fnv1a_hash(win)] = 1.0;
+                }
+            }
+        }
+        (ids, mask, ngrams)
     }
 
     pub fn save(&self, path: &str) -> Result<(), String> {

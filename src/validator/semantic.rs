@@ -33,10 +33,14 @@ pub fn validate_semantic(plan: &ScenePlan) -> Result<(), String> {
             }
         }
         ObjectCategory::Cabinet => {
-            let has_doors = plan.parts.iter().any(|p| p.name.starts_with("Door_"));
-            let has_shelves = plan.parts.iter().any(|p| p.name.starts_with("Shelf_"));
-            if !has_doors || !has_shelves {
-                return Err("Cabinet must contain both doors and interior shelves".into());
+            let door_count = plan.parts.iter().filter(|p| p.name.starts_with("Door_")).count();
+            let shelf_count = plan.parts.iter().filter(|p| p.name.starts_with("Shelf_")).count();
+            let drawer_count = plan.parts.iter().filter(|p| p.name.starts_with("Drawer_")).count();
+            let valid_enclosed = door_count >= 1 && shelf_count >= 1;
+            let valid_bookshelf = shelf_count >= 2;
+            let valid_chest = drawer_count >= 2;
+            if !valid_enclosed && !valid_bookshelf && !valid_chest {
+                return Err("Cabinet must be a door+shelf cabinet, multi-shelf bookcase, or drawer chest".into());
             }
         }
         _ => {}

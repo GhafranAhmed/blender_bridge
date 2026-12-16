@@ -1,6 +1,6 @@
 use crate::dataset::parametric::{spec_to_scene_plan, AssetSpec};
 use crate::neural::model::NeuroPlannerModel;
-use crate::neural::tokenizer::{WordTokenizer, MAX_SEQ_LEN};
+use crate::neural::tokenizer::{WordTokenizer, MAX_SEQ_LEN, NGRAM_BUCKETS};
 use crate::schema::{Constraint, ObjectCategory};
 use crate::spatial;
 use crate::validator::{semantic, structural};
@@ -21,8 +21,8 @@ pub struct SplitEvalResult {
     pub split_name: String,
     pub sample_count: usize,
     pub category_acc_pct: f32,
+    pub architecture_acc_pct: f32,
     pub wood_acc_pct: f32,
-    pub accent_acc_pct: f32,
     pub dim_mae_cm: f32,
     pub pure_neural_pass_pct: f32,
     pub unclamped_solver_pass_pct: f32,
@@ -57,23 +57,28 @@ pub fn evaluate_all_splits(dataset_dir: &str, ckpt_dir: &str) -> Result<Vec<Spli
 
         let mut ids_flat = Vec::with_capacity(n * MAX_SEQ_LEN);
         let mut mask_flat = Vec::with_capacity(n * MAX_SEQ_LEN);
+        let mut ngram_flat = Vec::with_capacity(n * NGRAM_BUCKETS);
         for rec in &records {
-            let (ids, mask) = tokenizer.encode(&rec.prompt);
+            let (ids, mask, ngrams) = tokenizer.encode(&rec.prompt);
             ids_flat.extend(ids);
             mask_flat.extend(mask);
+            ngram_flat.extend(ngrams);
         }
 
         let tokens = Tensor::<2, Int>::from_data(TensorData::new(ids_flat, [n, MAX_SEQ_LEN]), &device);
         let mask_t = Tensor::<2>::from_data(TensorData::new(mask_flat, [n, MAX_SEQ_LEN]), &device);
-        let out = model.forward(tokens, mask_t);
+        let ngram_t = Tensor::<2>::from_data(TensorData::new(ngram_flat, [n, NGRAM_BUCKETS]), &device);
+        let out = model.forward(tokens, mask_t, ngram_t);
 
         let pred_cats: Vec<i64> = out.cat_logits.argmax(1).reshape([n]).to_data().try_to_vec().unwrap();
+        let pred_vars: Vec<i64> = out.variant_logits.argmax(1).reshape([n]).to_data().try_to_vec().unwrap();
+        let pred_shelves: Vec<i64> = out.shelves_logits.argmax(1).reshape([n]).to_data().try_to_vec().unwrap();
         let pred_woods: Vec<i64> = out.wood_logits.argmax(1).reshape([n]).to_data().try_to_vec().unwrap();
         let pred_accs: Vec<i64> = out.accent_logits.argmax(1).reshape([n]).to_data().try_to_vec().unwrap();
         let pred_cush: Vec<i64> = out.cushion_logits.argmax(1).reshape([n]).to_data().try_to_vec().unwrap();
         let pred_dims: Vec<f32> = out.dims_pred.to_data().try_to_vec().unwrap();
 
-        let (mut cat_ok, mut wood_ok, mut acc_ok) = (0usize, 0usize, 0usize);
+        let (mut cat_ok, mut var_ok, mut wood_ok) = (0usize, 0usize, 0usize);
         let (mut pure_ok, mut unclamped_ok, mut full_ok) = (0usize, 0usize, 0usize);
         let mut mae_cm_sum = 0.0f32;
 
@@ -84,12 +89,12 @@ pub fn evaluate_all_splits(dataset_dir: &str, ckpt_dir: &str) -> Result<Vec<Spli
                 _ => 2,
             };
             if pred_cats[i] == gt_cat { cat_ok += 1; }
+            if pred_vars[i] == (rec.spec.variant_idx % 3) as i64 { var_ok += 1; }
             if pred_woods[i] == rec.spec.wood_idx as i64 { wood_ok += 1; }
-            if pred_accs[i] == (rec.spec.accent_idx % 4) as i64 { acc_ok += 1; }
 
             let raw_w = pred_dims[i * 4] * 2.0;
             let raw_d = pred_dims[i * 4 + 1] * 1.2;
-            let raw_h = pred_dims[i * 4 + 2] * 1.4;
+            let raw_h = pred_dims[i * 4 + 2] * 1.6;
             let raw_splay = pred_dims[i * 4 + 3] * 12.0;
 
             let dw = (raw_w - rec.spec.width).abs() * 100.0;
@@ -102,10 +107,14 @@ pub fn evaluate_all_splits(dataset_dir: &str, ckpt_dir: &str) -> Result<Vec<Spli
                 1 => ObjectCategory::Table,
                 _ => ObjectCategory::Cabinet,
             };
+            let var_idx = pred_vars[i].clamp(0, 2) as usize;
+            let sh_cnt = (pred_shelves[i].clamp(0, 2) + 2) as usize;
 
             // Config A: Pure Neural (No Spatial Constraint Solver)
             let raw_spec = AssetSpec {
                 category: pred_category,
+                variant_idx: var_idx,
+                shelf_count: sh_cnt,
                 wood_idx: pred_woods[i].clamp(0, 4) as usize,
                 accent_idx: pred_accs[i].clamp(0, 3) as usize,
                 width: raw_w,
@@ -126,7 +135,7 @@ pub fn evaluate_all_splits(dataset_dir: &str, ckpt_dir: &str) -> Result<Vec<Spli
                 pure_ok += 1;
             }
 
-            // Config B: Neural + Spatial Solver (Without Parameter Bounds Clamping)
+            // Config B: Neural + Spatial Solver (Unclamped)
             let mut unclamped_plan = raw_plan;
             if structural::validate_structural(&unclamped_plan).is_ok()
                 && spatial::resolve_scene_constraints(&mut unclamped_plan).is_ok()
@@ -140,11 +149,13 @@ pub fn evaluate_all_splits(dataset_dir: &str, ckpt_dir: &str) -> Result<Vec<Spli
             // Config C: Full NeuroForge-3D (Bounded Neural + Spatial Solver + 4-Stage Validator)
             let bounded_spec = AssetSpec {
                 category: pred_category,
+                variant_idx: var_idx,
+                shelf_count: sh_cnt,
                 wood_idx: pred_woods[i].clamp(0, 4) as usize,
                 accent_idx: pred_accs[i].clamp(0, 3) as usize,
                 width: raw_w.clamp(0.40, 1.85),
                 depth: raw_d.clamp(0.34, 1.05),
-                height: raw_h.clamp(0.40, 1.30),
+                height: raw_h.clamp(0.40, 1.60),
                 splay_deg: raw_splay.clamp(0.0, 10.0),
                 has_cushion: pred_cush[i] == 1,
             };
@@ -163,8 +174,8 @@ pub fn evaluate_all_splits(dataset_dir: &str, ckpt_dir: &str) -> Result<Vec<Spli
             split_name: split_name.to_string(),
             sample_count: n,
             category_acc_pct: 100.0 * cat_ok as f32 / nf,
+            architecture_acc_pct: 100.0 * var_ok as f32 / nf,
             wood_acc_pct: 100.0 * wood_ok as f32 / nf,
-            accent_acc_pct: 100.0 * acc_ok as f32 / nf,
             dim_mae_cm: mae_cm_sum / nf,
             pure_neural_pass_pct: 100.0 * pure_ok as f32 / nf,
             unclamped_solver_pass_pct: 100.0 * unclamped_ok as f32 / nf,

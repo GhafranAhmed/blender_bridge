@@ -1,55 +1,55 @@
 {
   "system_name": "NeuroForge-3D v2.1",
   "architecture": "Pure-Rust Burn Neural Planner + Trigonometric Spatial Reasoner + 4-Stage Validator",
-  "total_evaluated_samples": 2500,
+  "total_evaluated_samples": 3681,
   "splits": [
     {
       "split_name": "val",
-      "sample_count": 285,
+      "sample_count": 492,
       "category_acc_pct": 100.0,
+      "architecture_acc_pct": 100.0,
       "wood_acc_pct": 100.0,
-      "accent_acc_pct": 96.14035,
-      "dim_mae_cm": 5.9924927,
-      "pure_neural_pass_pct": 42.105263,
-      "unclamped_solver_pass_pct": 98.59649,
-      "neuro_symbolic_pass_pct": 100.0,
-      "avg_latency_ms": 0.079848066
+      "dim_mae_cm": 6.524628,
+      "pure_neural_pass_pct": 40.650406,
+      "unclamped_solver_pass_pct": 82.72358,
+      "neuro_symbolic_pass_pct": 99.796745,
+      "avg_latency_ms": 0.08643272
     },
     {
       "split_name": "test_attr",
-      "sample_count": 489,
+      "sample_count": 860,
       "category_acc_pct": 100.0,
-      "wood_acc_pct": 95.092026,
-      "accent_acc_pct": 91.20654,
-      "dim_mae_cm": 10.002096,
-      "pure_neural_pass_pct": 24.948875,
-      "unclamped_solver_pass_pct": 100.0,
+      "architecture_acc_pct": 97.790695,
+      "wood_acc_pct": 100.0,
+      "dim_mae_cm": 9.388804,
+      "pure_neural_pass_pct": 22.67442,
+      "unclamped_solver_pass_pct": 89.53488,
       "neuro_symbolic_pass_pct": 100.0,
-      "avg_latency_ms": 0.0541544
+      "avg_latency_ms": 0.105905585
     },
     {
       "split_name": "test_param",
-      "sample_count": 845,
-      "category_acc_pct": 94.31953,
+      "sample_count": 764,
+      "category_acc_pct": 100.0,
+      "architecture_acc_pct": 100.0,
       "wood_acc_pct": 100.0,
-      "accent_acc_pct": 93.9645,
-      "dim_mae_cm": 9.305298,
-      "pure_neural_pass_pct": 36.33136,
-      "unclamped_solver_pass_pct": 96.44971,
-      "neuro_symbolic_pass_pct": 100.0,
-      "avg_latency_ms": 0.076471
+      "dim_mae_cm": 9.436006,
+      "pure_neural_pass_pct": 39.136127,
+      "unclamped_solver_pass_pct": 95.680626,
+      "neuro_symbolic_pass_pct": 98.42932,
+      "avg_latency_ms": 0.0851678
     },
     {
       "split_name": "test_lang",
-      "sample_count": 881,
-      "category_acc_pct": 84.449486,
+      "sample_count": 1565,
+      "category_acc_pct": 100.0,
+      "architecture_acc_pct": 93.99361,
       "wood_acc_pct": 100.0,
-      "accent_acc_pct": 93.8706,
-      "dim_mae_cm": 13.392437,
-      "pure_neural_pass_pct": 21.452894,
-      "unclamped_solver_pass_pct": 99.65948,
-      "neuro_symbolic_pass_pct": 100.0,
-      "avg_latency_ms": 0.061227355
+      "dim_mae_cm": 8.358143,
+      "pure_neural_pass_pct": 38.01917,
+      "unclamped_solver_pass_pct": 99.488815,
+      "neuro_symbolic_pass_pct": 99.808304,
+      "avg_latency_ms": 0.069591254
     }
   ]
 }

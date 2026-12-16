@@ -9,23 +9,23 @@
       "category_acc_pct": 100.0,
       "architecture_acc_pct": 100.0,
       "wood_acc_pct": 100.0,
-      "dim_mae_cm": 6.524628,
+      "dim_mae_cm": 6.6331654,
       "pure_neural_pass_pct": 40.650406,
-      "unclamped_solver_pass_pct": 82.72358,
-      "neuro_symbolic_pass_pct": 99.796745,
-      "avg_latency_ms": 0.08643272
+      "unclamped_solver_pass_pct": 79.268295,
+      "neuro_symbolic_pass_pct": 98.98374,
+      "avg_latency_ms": 0.079935364
     },
     {
       "split_name": "test_attr",
       "sample_count": 860,
-      "category_acc_pct": 100.0,
-      "architecture_acc_pct": 97.790695,
-      "wood_acc_pct": 100.0,
-      "dim_mae_cm": 9.388804,
-      "pure_neural_pass_pct": 22.67442,
-      "unclamped_solver_pass_pct": 89.53488,
+      "category_acc_pct": 97.558136,
+      "architecture_acc_pct": 98.72093,
+      "wood_acc_pct": 88.023254,
+      "dim_mae_cm": 9.053737,
+      "pure_neural_pass_pct": 23.83721,
+      "unclamped_solver_pass_pct": 75.23256,
       "neuro_symbolic_pass_pct": 100.0,
-      "avg_latency_ms": 0.105905585
+      "avg_latency_ms": 0.06583081
     },
     {
       "split_name": "test_param",
@@ -33,23 +33,23 @@
       "category_acc_pct": 100.0,
       "architecture_acc_pct": 100.0,
       "wood_acc_pct": 100.0,
-      "dim_mae_cm": 9.436006,
+      "dim_mae_cm": 10.07913,
       "pure_neural_pass_pct": 39.136127,
-      "unclamped_solver_pass_pct": 95.680626,
-      "neuro_symbolic_pass_pct": 98.42932,
-      "avg_latency_ms": 0.0851678
+      "unclamped_solver_pass_pct": 90.05235,
+      "neuro_symbolic_pass_pct": 97.25131,
+      "avg_latency_ms": 0.060758375
     },
     {
       "split_name": "test_lang",
       "sample_count": 1565,
-      "category_acc_pct": 100.0,
-      "architecture_acc_pct": 93.99361,
+      "category_acc_pct": 99.29713,
+      "architecture_acc_pct": 91.94888,
       "wood_acc_pct": 100.0,
-      "dim_mae_cm": 8.358143,
-      "pure_neural_pass_pct": 38.01917,
-      "unclamped_solver_pass_pct": 99.488815,
-      "neuro_symbolic_pass_pct": 99.808304,
-      "avg_latency_ms": 0.069591254
+      "dim_mae_cm": 9.477529,
+      "pure_neural_pass_pct": 38.722046,
+      "unclamped_solver_pass_pct": 93.73802,
+      "neuro_symbolic_pass_pct": 99.936104,
+      "avg_latency_ms": 0.078672335
     }
   ]
 }

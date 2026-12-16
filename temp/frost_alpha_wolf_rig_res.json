@@ -1,0 +1,119 @@
+{
+  "protocol_version": 1,
+  "request_id": "frost_alpha_wolf",
+  "status": "success",
+  "blender_version": "3.6.23",
+  "execution_ms": 7814,
+  "part_diagnostics": [
+    {
+      "part_id": 1,
+      "name": "HipBody",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 2,
+      "name": "ChestBody",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 3,
+      "name": "WolfHead",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 4,
+      "name": "WolfSnout",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 5,
+      "name": "WolfTail",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 6,
+      "name": "FrontLeg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 7,
+      "name": "FrontLeg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 8,
+      "name": "BackLeg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 9,
+      "name": "BackLeg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 10,
+      "name": "Eye_L",
+      "vertex_count": 72,
+      "face_count": 80,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 11,
+      "name": "Eye_R",
+      "vertex_count": 72,
+      "face_count": 80,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 12,
+      "name": "AlphaDorsalMane",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "error": null,
+  "warnings": []
+}

@@ -1,3 +1,4 @@
+pub mod editor;
 use crate::schema::{BridgeRequest, GeometryType, Modifier};
 
 pub fn enforce_budget(req: &BridgeRequest) -> Result<(), String> {

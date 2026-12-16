@@ -1,4 +1,7 @@
-use super::archetypes::{build_armored_knight, build_dire_wolf, RigSpec};
+use super::archetypes::{
+    build_armored_knight_from_spec, build_dire_wolf_from_spec, CharacterSpec, RigSpec,
+};
+use super::neural::predict_character_spec;
 use crate::schema::{OutputPaths, ScenePlan};
 use crate::spatial;
 use crate::validator::{export_check, structural};
@@ -36,9 +39,60 @@ pub struct RigBridgeRequest {
     pub clips: Vec<AnimationClip>,
 }
 
+fn scale_frame(base_frame: u32, speed_mult: f32) -> u32 {
+    if base_frame <= 1 {
+        return 1;
+    }
+    let scaled = 1.0 + ((base_frame - 1) as f32) / speed_mult.clamp(0.5, 2.0);
+    (scaled.round() as u32).max(2)
+}
+
+fn scale_clip_dynamics(mut clip: AnimationClip, speed_mult: f32, swing_amp: f32, forward_lean: f32) -> AnimationClip {
+    clip.frame_end = scale_frame(clip.frame_end, speed_mult);
+    for track in &mut clip.tracks {
+        let is_spine_or_root = track.bone_name == "Spine" || track.bone_name == "Root";
+        for kf in &mut track.keyframes {
+            kf.frame = scale_frame(kf.frame, speed_mult);
+            kf.rotation_deg[0] *= swing_amp;
+            kf.rotation_deg[1] *= swing_amp;
+            kf.rotation_deg[2] *= swing_amp;
+            if is_spine_or_root {
+                kf.rotation_deg[0] += forward_lean;
+            }
+        }
+    }
+    clip
+}
+
+pub fn knight_clips_from_spec(spec: &CharacterSpec) -> Vec<AnimationClip> {
+    let lean = match spec.temperament_idx {
+        1 => 8.0,  // Berserker aggressive forward stance
+        2 => -4.0, // Juggernaut upright heavy stance
+        3 => 5.0,  // Swift scout agile lean
+        _ => 0.0,
+    };
+
+    knight_clips()
+        .into_iter()
+        .map(|c| scale_clip_dynamics(c, spec.speed_mult, spec.swing_amp, lean))
+        .collect()
+}
+
+pub fn wolf_clips_from_spec(spec: &CharacterSpec) -> Vec<AnimationClip> {
+    let lean = match spec.temperament_idx {
+        1 => 6.0,
+        3 => 4.0,
+        _ => 0.0,
+    };
+
+    wolf_clips()
+        .into_iter()
+        .map(|c| scale_clip_dynamics(c, spec.speed_mult, spec.swing_amp, lean))
+        .collect()
+}
+
 pub fn knight_clips() -> Vec<AnimationClip> {
     vec![
-        // Clip 1: Idle Breathing & Combat Guard
         AnimationClip {
             name: "Idle".into(),
             frame_start: 1,
@@ -70,7 +124,6 @@ pub fn knight_clips() -> Vec<AnimationClip> {
                 },
             ],
         },
-        // Clip 2: Cyclic March / Walk Cycle
         AnimationClip {
             name: "Walk".into(),
             frame_start: 1,
@@ -120,7 +173,6 @@ pub fn knight_clips() -> Vec<AnimationClip> {
                 },
             ],
         },
-        // Clip 3: Sword Slash Attack
         AnimationClip {
             name: "Attack".into(),
             frame_start: 1,
@@ -257,19 +309,16 @@ pub fn wolf_clips() -> Vec<AnimationClip> {
 }
 
 pub fn generate_rigged_character_from_prompt(prompt: &str, out_name: &str) -> Result<(), String> {
-    let lower = prompt.to_lowercase();
-    let is_wolf = lower.contains("wolf")
-        || lower.contains("hound")
-        || lower.contains("beast")
-        || lower.contains("dog")
-        || lower.contains("quadruped");
+    let spec = predict_character_spec(prompt, "checkpoints/char_v1")?;
+    println!("Prompt: \"{}\"", prompt);
+    println!("Neural Character & Motion Prediction: {:?}", spec);
 
-    let (mut plan, rig, clips, archetype_label) = if is_wolf {
-        let (p, r) = build_dire_wolf(out_name);
-        (p, r, wolf_clips(), "Quadruped Dire Wolf")
+    let (mut plan, rig, clips, archetype_label) = if spec.archetype_idx == 1 {
+        let (p, r) = build_dire_wolf_from_spec(out_name, &spec);
+        (p, r, wolf_clips_from_spec(&spec), "Quadruped Dire Wolf")
     } else {
-        let (p, r) = build_armored_knight(out_name);
-        (p, r, knight_clips(), "Humanoid Armored Knight")
+        let (p, r) = build_armored_knight_from_spec(out_name, &spec);
+        (p, r, knight_clips_from_spec(&spec), "Humanoid Armored Knight")
     };
 
     structural::validate_structural(&plan)?;
@@ -305,13 +354,22 @@ pub fn generate_rigged_character_from_prompt(prompt: &str, out_name: &str) -> Re
         .unwrap_or(0);
 
     println!(
-        "Rigged 3D Character Validated | Archetype: {} | Bones: {} | Clips: [Idle, Walk, Attack] | Verts: {} | GLB: {} KB | Time: {} ms | Preview: {}",
+        "Rigged 3D Character Validated | Archetype: {} | Build: {} | Speed: {:.2}x | SwingAmp: {:.2}x | Bones: {} | Verts: {} | GLB: {} KB | Time: {} ms",
         archetype_label,
+        spec.build_idx,
+        spec.speed_mult,
+        spec.swing_amp,
         req.rig.bones.len(),
         total_verts,
         glb_kb,
-        res.execution_ms,
-        req.output_paths.preview_path
+        res.execution_ms
     );
+    crate::compiler::editor::save_asset_state(
+      out_name,
+      &crate::compiler::editor::SavedAssetState::Character {
+         prompt: prompt.into(),
+         spec,
+      },
+    )?;
     Ok(())
 }

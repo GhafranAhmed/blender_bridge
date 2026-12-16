@@ -1,4 +1,5 @@
 use super::modules;
+use super::neural::{predict_world_spec, WorldSpec};
 use crate::dataset::parametric::spec_to_scene_plan;
 use crate::neural::inference::predict_spec;
 use crate::schema::{OutputPaths, ScenePlan};
@@ -92,51 +93,20 @@ fn generate_ai_prop_plan(prompt: &str, ckpt_dir: &str, inst_name: &str) -> Resul
     Ok(plan)
 }
 
-fn populate_dynamic_props(
+fn populate_semantic_props(
     prompt: &str,
+    wspec: &WorldSpec,
     ckpt_dir: &str,
     is_castle: bool,
     half: f32,
     keep_y: f32,
     footprints: &mut Vec<Footprint2D>,
 ) -> Result<Vec<PlacedScenePlan>, String> {
-    let n_tables = extract_entity_count(prompt, &["table", "tables"], 1, 4);
-    let n_chairs = extract_entity_count(prompt, &["chair", "chairs"], n_tables * 2, 8);
-    let n_chests = extract_entity_count(prompt, &["chest", "chests"], 1, 6);
-    let n_barrels = extract_entity_count(prompt, &["barrel", "barrels"], if is_castle { 2 } else { 1 }, 8);
-    let n_crates = extract_entity_count(prompt, &["crate", "crates"], 1, 6);
-
-    let mut candidate_slots: Vec<(f32, f32, f32)> = if is_castle {
-        vec![
-            (-1.6, -0.6, 0.0),
-            (-1.6, -1.45, 0.0),
-            (-1.6, 0.25, 180.0),
-            (1.85, keep_y, -35.0),
-            (2.45, -0.85, 0.0),
-            (3.05, -0.35, 25.0),
-            (2.40, -1.65, 15.0),
-            (-3.2, -1.8, 30.0),
-            (-3.4, 0.4, -20.0),
-            (1.4, -2.4, 10.0),
-            (3.1, 1.8, -45.0),
-            (-2.8, -3.1, 45.0),
-            (0.0, 0.8, 0.0),
-            (2.8, -2.9, -15.0),
-        ]
-    } else {
-        vec![
-            (-1.9, -1.6, 0.0),
-            (-2.65, -1.6, -90.0),
-            (-1.15, -1.6, 90.0),
-            (1.85, -1.95, -15.0),
-            (2.35, -1.15, 0.0),
-            (2.95, -1.35, 20.0),
-            (-2.4, -2.7, 30.0),
-            (0.4, -2.6, -10.0),
-            (2.6, -2.6, 40.0),
-            (-0.9, -2.7, 15.0),
-        ]
-    };
+    let n_tables = extract_entity_count(prompt, &["table", "tables"], wspec.n_tables, 4);
+    let n_chairs = extract_entity_count(prompt, &["chair", "chairs"], wspec.n_chairs, 8);
+    let n_chests = extract_entity_count(prompt, &["chest", "chests"], wspec.n_chests, 6);
+    let n_barrels = extract_entity_count(prompt, &["barrel", "barrels"], wspec.n_barrels, 8);
+    let n_crates = extract_entity_count(prompt, &["crate", "crates"], if wspec.formation_idx == 2 { 2 } else { 1 }, 6);
 
     let mut props = Vec::new();
 
@@ -157,12 +127,94 @@ fn populate_dynamic_props(
         }
     }
 
-    let mut place_batch = |prefix: &str, p_prompt: &str, count: usize, hx: f32, hy: f32| -> Result<(), String> {
+    // 1. Place Dining Tables and generate inward-facing chair anchors around each table
+    let table_slots: Vec<(f32, f32, f32)> = if is_castle {
+        vec![(-1.6, -0.6, 0.0), (2.2, -0.6, 0.0), (-1.6, 1.4, 0.0)]
+    } else {
+        vec![(-1.9, -1.6, 0.0), (1.9, -1.6, 0.0)]
+    };
+
+    let mut chair_anchors: Vec<(f32, f32, f32)> = Vec::new();
+    let mut placed_tables = 0usize;
+    for (tx, ty, tyaw) in table_slots {
+        if placed_tables >= n_tables {
+            break;
+        }
+        let cand = Footprint2D { cx: tx, cy: ty, hx: 0.88, hy: 0.52 };
+        if footprints.iter().any(|fp| fp.overlaps(&cand, 0.12)) {
+            continue;
+        }
+        let inst_name = format!("Dining_Table_{}", placed_tables + 1);
+        let plan = generate_ai_prop_plan("a large oak trestle dining table", ckpt_dir, &inst_name)?;
+        footprints.push(cand);
+        props.push(PlacedScenePlan {
+            instance_name: inst_name,
+            world_position: [tx, ty, 0.0],
+            yaw_deg: tyaw,
+            plan,
+        });
+        placed_tables += 1;
+
+        // Add 4 semantic chair slots facing inward toward the table center (tx, ty)
+        chair_anchors.push((tx, ty - 0.82, 0.0));     // South side facing North (+Y)
+        chair_anchors.push((tx, ty + 0.82, 180.0));   // North side facing South (-Y)
+        chair_anchors.push((tx - 1.15, ty, -90.0));   // West side facing East (+X)
+        chair_anchors.push((tx + 1.15, ty, 90.0));    // East side facing West (-X)
+    }
+
+    // 2. Place Chairs at semantic inward-facing table anchors first
+    let mut placed_chairs = 0usize;
+    for (cx, cy, cyaw) in chair_anchors {
+        if placed_chairs >= n_chairs {
+            break;
+        }
+        let cand = Footprint2D { cx, cy, hx: 0.32, hy: 0.32 };
+        if footprints.iter().any(|fp| fp.overlaps(&cand, 0.08)) {
+            continue;
+        }
+        let inst_name = format!("Banquet_Chair_{}", placed_chairs + 1);
+        let plan = generate_ai_prop_plan("a rustic oak wooden dining chair", ckpt_dir, &inst_name)?;
+        footprints.push(cand);
+        props.push(PlacedScenePlan {
+            instance_name: inst_name,
+            world_position: [cx, cy, 0.0],
+            yaw_deg: cyaw,
+            plan,
+        });
+        placed_chairs += 1;
+    }
+
+    // 3. Place Chests, Barrels, and Crates along walls/keep perimeter
+    let perimeter_slots: Vec<(f32, f32, f32)> = if is_castle {
+        vec![
+            (1.85, keep_y, -35.0),
+            (2.65, -1.65, 15.0),
+            (-3.35, -1.8, 30.0),
+            (-3.45, 0.4, -20.0),
+            (1.4, -2.55, 10.0),
+            (3.15, 1.8, -45.0),
+            (-2.85, -3.15, 45.0),
+            (2.95, -2.95, -15.0),
+            (3.35, -0.35, 25.0),
+            (-3.35, 1.85, -30.0),
+        ]
+    } else {
+        vec![
+            (1.85, -1.95, -15.0),
+            (2.45, -1.15, 0.0),
+            (2.95, -1.55, 20.0),
+            (-2.45, -2.75, 30.0),
+            (0.45, -2.65, -10.0),
+            (2.65, -2.65, 40.0),
+        ]
+    };
+
+    let mut slot_cursor = 0usize;
+    let mut place_perimeter = |prefix: &str, p_prompt: &str, count: usize, hx: f32, hy: f32| -> Result<(), String> {
         let mut placed = 0;
-        let mut idx = 0;
-        while placed < count && idx < candidate_slots.len() {
-            let (px, py, yaw) = candidate_slots[idx];
-            idx += 1;
+        while placed < count && slot_cursor < perimeter_slots.len() {
+            let (px, py, yaw) = perimeter_slots[slot_cursor];
+            slot_cursor += 1;
             let cand = Footprint2D { cx: px, cy: py, hx, hy };
             if footprints.iter().any(|fp| fp.overlaps(&cand, 0.10)) {
                 continue;
@@ -178,29 +230,24 @@ fn populate_dynamic_props(
             });
             placed += 1;
         }
-        candidate_slots.retain(|(sx, sy, _)| {
-            !footprints.iter().any(|fp| fp.overlaps(&Footprint2D { cx: *sx, cy: *sy, hx: 0.2, hy: 0.2 }, 0.05))
-        });
         Ok(())
     };
 
-    place_batch("Dining_Table", "a large oak trestle dining table", n_tables, 0.90, 0.55)?;
-    place_batch("Wooden_Chair", "a rustic oak wooden dining chair", n_chairs, 0.34, 0.34)?;
-    place_batch("Treasure_Chest", "a medium walnut arched-lid treasure chest with warmbrass lock", n_chests, 0.52, 0.34)?;
-    place_batch("Oak_Barrel", "a sturdy oak tavern barrel with darkiron hoops", n_barrels, 0.36, 0.36)?;
-    place_batch("Storage_Crate", "a rustic pine slatted wooden storage crate", n_crates, 0.42, 0.38)?;
+    place_perimeter("Treasure_Chest", "a medium walnut arched-lid treasure chest with warmbrass lock", n_chests, 0.50, 0.32)?;
+    place_perimeter("Oak_Barrel", "a sturdy oak tavern barrel with darkiron hoops", n_barrels, 0.35, 0.35)?;
+    place_perimeter("Storage_Crate", "a rustic pine slatted wooden storage crate", n_crates, 0.40, 0.36)?;
 
     Ok(props)
 }
 
-pub fn build_castle_environment_with_footprints(
+pub fn build_castle_environment_with_spec(
     prompt: &str,
+    wspec: &WorldSpec,
     ckpt_dir: &str,
     out_name: &str,
 ) -> Result<(EnvironmentBridgeRequest, Vec<Footprint2D>), String> {
-    let lower = prompt.to_lowercase();
-    let grand = lower.contains("grand") || lower.contains("fortress") || lower.contains("citadel");
-    let span: f32 = if grand { 14.0 } else { 11.0 };
+    let grand = wspec.scale_idx == 2;
+    let span: f32 = if grand { 14.0 } else if wspec.scale_idx == 0 { 9.5 } else { 11.5 };
     let half = span * 0.5;
     let tower_r = if grand { 1.55 } else { 1.30 };
     let tower_h = if grand { 6.6 } else { 5.4 };
@@ -229,35 +276,21 @@ pub fn build_castle_environment_with_footprints(
         footprints.push(Footprint2D { cx, cy, hx: tower_r + 0.35, hy: tower_r + 0.35 });
     }
 
-    let mut wall_n = modules::build_curtain_wall("Wall_North", wall_len, wall_h, wall_t);
-    validate_module_plan(&mut wall_n)?;
-    modules.push(PlacedScenePlan {
-        instance_name: "Wall_North".into(),
-        world_position: [0.0, half, 0.0],
-        yaw_deg: 180.0,
-        plan: wall_n,
-    });
-    footprints.push(Footprint2D { cx: 0.0, cy: half, hx: wall_len * 0.5, hy: wall_t * 0.70 });
-
-    let mut wall_w = modules::build_curtain_wall("Wall_West", wall_len, wall_h, wall_t);
-    validate_module_plan(&mut wall_w)?;
-    modules.push(PlacedScenePlan {
-        instance_name: "Wall_West".into(),
-        world_position: [-half, 0.0, 0.0],
-        yaw_deg: 90.0,
-        plan: wall_w,
-    });
-    footprints.push(Footprint2D { cx: -half, cy: 0.0, hx: wall_t * 0.70, hy: wall_len * 0.5 });
-
-    let mut wall_e = modules::build_curtain_wall("Wall_East", wall_len, wall_h, wall_t);
-    validate_module_plan(&mut wall_e)?;
-    modules.push(PlacedScenePlan {
-        instance_name: "Wall_East".into(),
-        world_position: [half, 0.0, 0.0],
-        yaw_deg: -90.0,
-        plan: wall_e,
-    });
-    footprints.push(Footprint2D { cx: half, cy: 0.0, hx: wall_t * 0.70, hy: wall_len * 0.5 });
+    for (wname, wx, wy, wyaw, hx, hy) in [
+        ("Wall_North", 0.0, half, 180.0, wall_len * 0.5, wall_t * 0.70),
+        ("Wall_West", -half, 0.0, 90.0, wall_t * 0.70, wall_len * 0.5),
+        ("Wall_East", half, 0.0, -90.0, wall_t * 0.70, wall_len * 0.5),
+    ] {
+        let mut wplan = modules::build_curtain_wall(wname, wall_len, wall_h, wall_t);
+        validate_module_plan(&mut wplan)?;
+        modules.push(PlacedScenePlan {
+            instance_name: wname.into(),
+            world_position: [wx, wy, 0.0],
+            yaw_deg: wyaw,
+            plan: wplan,
+        });
+        footprints.push(Footprint2D { cx: wx, cy: wy, hx, hy });
+    }
 
     let gate_w = wall_len;
     let gate_d = 1.45;
@@ -270,7 +303,6 @@ pub fn build_castle_environment_with_footprints(
         plan: gate,
     });
     footprints.push(Footprint2D { cx: 0.0, cy: -half, hx: gate_w * 0.5, hy: gate_d * 0.60 });
-    // Keep main gate archway walkable
     footprints.push(Footprint2D { cx: 0.0, cy: -half + 1.4, hx: 1.25, hy: 1.25 });
 
     let keep_w = 4.2;
@@ -298,7 +330,7 @@ pub fn build_castle_environment_with_footprints(
     });
     footprints.push(Footprint2D { cx: stair_x, cy: stair_y, hx: 0.70, hy: 1.55 });
 
-    let props = populate_dynamic_props(prompt, ckpt_dir, true, half, keep_y, &mut footprints)?;
+    let props = populate_semantic_props(prompt, wspec, ckpt_dir, true, half, keep_y, &mut footprints)?;
 
     Ok((
         EnvironmentBridgeRequest {
@@ -316,13 +348,13 @@ pub fn build_castle_environment_with_footprints(
     ))
 }
 
-pub fn build_house_environment_with_footprints(
+pub fn build_house_environment_with_spec(
     prompt: &str,
+    wspec: &WorldSpec,
     ckpt_dir: &str,
     out_name: &str,
 ) -> Result<(EnvironmentBridgeRequest, Vec<Footprint2D>), String> {
-    let lower = prompt.to_lowercase();
-    let manor = lower.contains("manor") || lower.contains("large") || lower.contains("villa");
+    let manor = wspec.scale_idx == 2;
     let w = if manor { 6.2 } else { 4.8 };
     let d = if manor { 4.6 } else { 3.6 };
     let wall_h = if manor { 3.1 } else { 2.7 };
@@ -340,27 +372,22 @@ pub fn build_house_environment_with_footprints(
     });
     footprints.push(Footprint2D { cx: 0.0, cy: 1.2, hx: w * 0.56, hy: d * 0.56 });
 
-    let mut wall_left = modules::build_curtain_wall("GardenWall_Left", 5.8, 1.15, 0.42);
-    validate_module_plan(&mut wall_left)?;
-    modules.push(PlacedScenePlan {
-        instance_name: "GardenWall_Left".into(),
-        world_position: [-4.2, 0.5, 0.0],
-        yaw_deg: 90.0,
-        plan: wall_left,
-    });
-    footprints.push(Footprint2D { cx: -4.2, cy: 0.5, hx: 0.35, hy: 3.0 });
+    for (wname, wx, wyaw) in [
+        ("GardenWall_Left", -4.2, 90.0),
+        ("GardenWall_Right", 4.2, -90.0),
+    ] {
+        let mut wall = modules::build_curtain_wall(wname, 5.8, 1.15, 0.42);
+        validate_module_plan(&mut wall)?;
+        modules.push(PlacedScenePlan {
+            instance_name: wname.into(),
+            world_position: [wx, 0.5, 0.0],
+            yaw_deg: wyaw,
+            plan: wall,
+        });
+        footprints.push(Footprint2D { cx: wx, cy: 0.5, hx: 0.35, hy: 3.0 });
+    }
 
-    let mut wall_right = modules::build_curtain_wall("GardenWall_Right", 5.8, 1.15, 0.42);
-    validate_module_plan(&mut wall_right)?;
-    modules.push(PlacedScenePlan {
-        instance_name: "GardenWall_Right".into(),
-        world_position: [4.2, 0.5, 0.0],
-        yaw_deg: -90.0,
-        plan: wall_right,
-    });
-    footprints.push(Footprint2D { cx: 4.2, cy: 0.5, hx: 0.35, hy: 3.0 });
-
-    let props = populate_dynamic_props(prompt, ckpt_dir, false, 3.8, 0.0, &mut footprints)?;
+    let props = populate_semantic_props(prompt, wspec, ckpt_dir, false, 3.8, 0.0, &mut footprints)?;
 
     Ok((
         EnvironmentBridgeRequest {
@@ -378,38 +405,18 @@ pub fn build_house_environment_with_footprints(
     ))
 }
 
-pub fn build_castle_environment(
-    prompt: &str,
-    ckpt_dir: &str,
-    out_name: &str,
-) -> Result<EnvironmentBridgeRequest, String> {
-    Ok(build_castle_environment_with_footprints(prompt, ckpt_dir, out_name)?.0)
-}
-
-pub fn build_house_environment(
-    prompt: &str,
-    ckpt_dir: &str,
-    out_name: &str,
-) -> Result<EnvironmentBridgeRequest, String> {
-    Ok(build_house_environment_with_footprints(prompt, ckpt_dir, out_name)?.0)
-}
-
 pub fn generate_environment_from_prompt(
     prompt: &str,
     ckpt_dir: &str,
     out_name: &str,
 ) -> Result<(), String> {
-    let lower = prompt.to_lowercase();
-    let is_castle = lower.contains("castle")
-        || lower.contains("fortress")
-        || lower.contains("citadel")
-        || lower.contains("keep")
-        || lower.contains("tower");
+    let wspec = predict_world_spec(prompt, "checkpoints/world_v1")?;
+    let is_castle = wspec.archetype_idx == 0;
 
     let req = if is_castle {
-        build_castle_environment(prompt, ckpt_dir, out_name)?
+        build_castle_environment_with_spec(prompt, &wspec, ckpt_dir, out_name)?.0
     } else {
-        build_house_environment(prompt, ckpt_dir, out_name)?
+        build_house_environment_with_spec(prompt, &wspec, ckpt_dir, out_name)?.0
     };
 
     let res = crate::bridge::execute_environment(&req)?;
@@ -428,15 +435,13 @@ pub fn generate_environment_from_prompt(
         .unwrap_or(0);
 
     println!(
-        "3D Environment Validated | Archetype: {} | Arch Modules: {} | AI Props: {} | Total Parts: {} | Verts: {} | GLB: {} KB | Time: {} ms | Preview: {}",
-        if is_castle { "Medieval Castle" } else { "Timber-Framed House" },
+        "3D Environment Validated | Neural WorldSpec: {:?} | Modules: {} | Semantic Props: {} | Verts: {} | GLB: {} KB | Time: {} ms",
+        wspec,
         req.modules.len(),
         req.props.len(),
-        res.part_diagnostics.len(),
         total_verts,
         glb_kb,
-        res.execution_ms,
-        req.output_paths.preview_path
+        res.execution_ms
     );
     Ok(())
 }

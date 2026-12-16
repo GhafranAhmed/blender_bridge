@@ -1,0 +1,2288 @@
+{
+  "protocol_version": 1,
+  "request_id": "citadel_v2",
+  "status": "success",
+  "blender_version": "3.6.23",
+  "execution_ms": 45459,
+  "part_diagnostics": [
+    {
+      "part_id": 1,
+      "name": "Tower_NW_TowerPlinth",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 2,
+      "name": "Tower_NW_TowerShaft",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 3,
+      "name": "Tower_NW_TowerGallery",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 4,
+      "name": "Tower_NW_TowerSpireRoof",
+      "vertex_count": 21,
+      "face_count": 21,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 5,
+      "name": "Tower_NW_SpireFinial",
+      "vertex_count": 110,
+      "face_count": 120,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 6,
+      "name": "Tower_NE_TowerPlinth",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 7,
+      "name": "Tower_NE_TowerShaft",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 8,
+      "name": "Tower_NE_TowerGallery",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 9,
+      "name": "Tower_NE_TowerSpireRoof",
+      "vertex_count": 21,
+      "face_count": 21,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 10,
+      "name": "Tower_NE_SpireFinial",
+      "vertex_count": 110,
+      "face_count": 120,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 11,
+      "name": "Tower_SW_TowerPlinth",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 12,
+      "name": "Tower_SW_TowerShaft",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 13,
+      "name": "Tower_SW_TowerGallery",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 14,
+      "name": "Tower_SW_TurretMerlon_1",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 15,
+      "name": "Tower_SW_TurretMerlon_2",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 16,
+      "name": "Tower_SW_TurretMerlon_3",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 17,
+      "name": "Tower_SW_TurretMerlon_4",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 18,
+      "name": "Tower_SW_TurretMerlon_5",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 19,
+      "name": "Tower_SW_TurretMerlon_6",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 20,
+      "name": "Tower_SW_TurretMerlon_7",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 21,
+      "name": "Tower_SW_TurretMerlon_8",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 22,
+      "name": "Tower_SE_TowerPlinth",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 23,
+      "name": "Tower_SE_TowerShaft",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 24,
+      "name": "Tower_SE_TowerGallery",
+      "vertex_count": 40,
+      "face_count": 22,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 25,
+      "name": "Tower_SE_TurretMerlon_1",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 26,
+      "name": "Tower_SE_TurretMerlon_2",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 27,
+      "name": "Tower_SE_TurretMerlon_3",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 28,
+      "name": "Tower_SE_TurretMerlon_4",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 29,
+      "name": "Tower_SE_TurretMerlon_5",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 30,
+      "name": "Tower_SE_TurretMerlon_6",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 31,
+      "name": "Tower_SE_TurretMerlon_7",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 32,
+      "name": "Tower_SE_TurretMerlon_8",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 33,
+      "name": "Wall_North_WallCore",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 34,
+      "name": "Wall_North_WalkwayLedge",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 35,
+      "name": "Wall_North_Merlon_1",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 36,
+      "name": "Wall_North_Merlon_2",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 37,
+      "name": "Wall_North_Merlon_3",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 38,
+      "name": "Wall_North_Merlon_4",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 39,
+      "name": "Wall_North_Merlon_5",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 40,
+      "name": "Wall_North_Merlon_6",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 41,
+      "name": "Wall_North_Merlon_7",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 42,
+      "name": "Wall_North_Merlon_8",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 43,
+      "name": "Wall_West_WallCore",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 44,
+      "name": "Wall_West_WalkwayLedge",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 45,
+      "name": "Wall_West_Merlon_1",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 46,
+      "name": "Wall_West_Merlon_2",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 47,
+      "name": "Wall_West_Merlon_3",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 48,
+      "name": "Wall_West_Merlon_4",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 49,
+      "name": "Wall_West_Merlon_5",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 50,
+      "name": "Wall_West_Merlon_6",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 51,
+      "name": "Wall_West_Merlon_7",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 52,
+      "name": "Wall_West_Merlon_8",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 53,
+      "name": "Wall_East_WallCore",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 54,
+      "name": "Wall_East_WalkwayLedge",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 55,
+      "name": "Wall_East_Merlon_1",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 56,
+      "name": "Wall_East_Merlon_2",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 57,
+      "name": "Wall_East_Merlon_3",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 58,
+      "name": "Wall_East_Merlon_4",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 59,
+      "name": "Wall_East_Merlon_5",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 60,
+      "name": "Wall_East_Merlon_6",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 61,
+      "name": "Wall_East_Merlon_7",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 62,
+      "name": "Wall_East_Merlon_8",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 63,
+      "name": "South_Gatehouse_GatePier_Left",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 64,
+      "name": "South_Gatehouse_GatePier_Right",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 65,
+      "name": "South_Gatehouse_GateUpperBridge",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 66,
+      "name": "South_Gatehouse_GateTimberLintel",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 67,
+      "name": "South_Gatehouse_GateMerlon_1",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 68,
+      "name": "South_Gatehouse_GateMerlon_2",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 69,
+      "name": "South_Gatehouse_GateMerlon_3",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 70,
+      "name": "South_Gatehouse_GateMerlon_4",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 71,
+      "name": "South_Gatehouse_GateMerlon_5",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 72,
+      "name": "Inner_Keep_StonePlinth",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 73,
+      "name": "Inner_Keep_PlasterWalls",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 74,
+      "name": "Inner_Keep_PitchedHipRoof",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 75,
+      "name": "Inner_Keep_FrontOakDoor",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 76,
+      "name": "Inner_Keep_DoorTimberLintel",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 77,
+      "name": "Inner_Keep_StoneHearthWall",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 78,
+      "name": "Inner_Keep_RoofChimneyCrown",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 79,
+      "name": "Inner_Keep_CornerBeam_FL",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 80,
+      "name": "Inner_Keep_CornerBeam_FR",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 81,
+      "name": "Inner_Keep_CornerBeam_RL",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 82,
+      "name": "Inner_Keep_CornerBeam_RR",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 83,
+      "name": "Inner_Keep_Window_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 84,
+      "name": "Inner_Keep_Window_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 85,
+      "name": "Rampart_Stairs_StoneStep_1",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 86,
+      "name": "Rampart_Stairs_StoneStep_2",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 87,
+      "name": "Rampart_Stairs_StoneStep_3",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 88,
+      "name": "Rampart_Stairs_StoneStep_4",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 89,
+      "name": "Rampart_Stairs_StoneStep_5",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 90,
+      "name": "Rampart_Stairs_StoneStep_6",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 91,
+      "name": "Rampart_Stairs_StoneStep_7",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 92,
+      "name": "Rampart_Stairs_StoneStep_8",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 93,
+      "name": "Rampart_Stairs_StoneStep_9",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 94,
+      "name": "Dining_Table_1_TableTop",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 95,
+      "name": "Dining_Table_1_Leg_FrontLeft",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 96,
+      "name": "Dining_Table_1_Leg_FrontRight",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 97,
+      "name": "Dining_Table_1_Leg_RearLeft",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 98,
+      "name": "Dining_Table_1_Leg_RearRight",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 99,
+      "name": "Dining_Table_1_TrestleBeam",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 100,
+      "name": "Treasure_Chest_1_ChestBottom",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 101,
+      "name": "Treasure_Chest_1_Wall_Left",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 102,
+      "name": "Treasure_Chest_1_Wall_Right",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 103,
+      "name": "Treasure_Chest_1_Wall_Front",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 104,
+      "name": "Treasure_Chest_1_Wall_Rear",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 105,
+      "name": "Treasure_Chest_1_VaultedBarrelLid",
+      "vertex_count": 296,
+      "face_count": 294,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 24
+    },
+    {
+      "part_id": 106,
+      "name": "Treasure_Chest_1_LidBand_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 107,
+      "name": "Treasure_Chest_1_LidBand_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 108,
+      "name": "Treasure_Chest_1_TreasureLock",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 109,
+      "name": "Treasure_Chest_1_FrontStrap_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 110,
+      "name": "Treasure_Chest_1_FrontStrap_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 111,
+      "name": "Treasure_Chest_2_ChestBottom",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 112,
+      "name": "Treasure_Chest_2_Wall_Left",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 113,
+      "name": "Treasure_Chest_2_Wall_Right",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 114,
+      "name": "Treasure_Chest_2_Wall_Front",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 115,
+      "name": "Treasure_Chest_2_Wall_Rear",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 116,
+      "name": "Treasure_Chest_2_VaultedBarrelLid",
+      "vertex_count": 296,
+      "face_count": 294,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 24
+    },
+    {
+      "part_id": 117,
+      "name": "Treasure_Chest_2_LidBand_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 118,
+      "name": "Treasure_Chest_2_LidBand_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 119,
+      "name": "Treasure_Chest_2_TreasureLock",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 120,
+      "name": "Treasure_Chest_2_FrontStrap_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 121,
+      "name": "Treasure_Chest_2_FrontStrap_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 122,
+      "name": "Treasure_Chest_3_ChestBottom",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 123,
+      "name": "Treasure_Chest_3_Wall_Left",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 124,
+      "name": "Treasure_Chest_3_Wall_Right",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 125,
+      "name": "Treasure_Chest_3_Wall_Front",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 126,
+      "name": "Treasure_Chest_3_Wall_Rear",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 127,
+      "name": "Treasure_Chest_3_VaultedBarrelLid",
+      "vertex_count": 296,
+      "face_count": 294,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 24
+    },
+    {
+      "part_id": 128,
+      "name": "Treasure_Chest_3_LidBand_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 129,
+      "name": "Treasure_Chest_3_LidBand_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 130,
+      "name": "Treasure_Chest_3_TreasureLock",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 131,
+      "name": "Treasure_Chest_3_FrontStrap_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 132,
+      "name": "Treasure_Chest_3_FrontStrap_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 133,
+      "name": "Treasure_Chest_4_ChestBottom",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 134,
+      "name": "Treasure_Chest_4_Wall_Left",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 135,
+      "name": "Treasure_Chest_4_Wall_Right",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 136,
+      "name": "Treasure_Chest_4_Wall_Front",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 137,
+      "name": "Treasure_Chest_4_Wall_Rear",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 138,
+      "name": "Treasure_Chest_4_VaultedBarrelLid",
+      "vertex_count": 296,
+      "face_count": 294,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 24
+    },
+    {
+      "part_id": 139,
+      "name": "Treasure_Chest_4_LidBand_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 140,
+      "name": "Treasure_Chest_4_LidBand_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 141,
+      "name": "Treasure_Chest_4_TreasureLock",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 142,
+      "name": "Treasure_Chest_4_FrontStrap_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 143,
+      "name": "Treasure_Chest_4_FrontStrap_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 144,
+      "name": "Treasure_Chest_5_ChestBottom",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 145,
+      "name": "Treasure_Chest_5_Wall_Left",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 146,
+      "name": "Treasure_Chest_5_Wall_Right",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 147,
+      "name": "Treasure_Chest_5_Wall_Front",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 148,
+      "name": "Treasure_Chest_5_Wall_Rear",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 149,
+      "name": "Treasure_Chest_5_VaultedBarrelLid",
+      "vertex_count": 296,
+      "face_count": 294,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 24
+    },
+    {
+      "part_id": 150,
+      "name": "Treasure_Chest_5_LidBand_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 151,
+      "name": "Treasure_Chest_5_LidBand_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 152,
+      "name": "Treasure_Chest_5_TreasureLock",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 153,
+      "name": "Treasure_Chest_5_FrontStrap_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 154,
+      "name": "Treasure_Chest_5_FrontStrap_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 155,
+      "name": "Storage_Crate_1_CrateFloor",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 156,
+      "name": "Storage_Crate_1_CornerPost_FL",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 157,
+      "name": "Storage_Crate_1_CornerPost_FR",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 158,
+      "name": "Storage_Crate_1_CornerPost_RL",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 159,
+      "name": "Storage_Crate_1_CornerPost_RR",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 160,
+      "name": "Storage_Crate_1_Slat_Front_0",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 161,
+      "name": "Storage_Crate_1_Slat_Rear_0",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 162,
+      "name": "Storage_Crate_1_Slat_Left_0",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 163,
+      "name": "Storage_Crate_1_Slat_Right_0",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 164,
+      "name": "Storage_Crate_1_Slat_Front_1",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 165,
+      "name": "Storage_Crate_1_Slat_Rear_1",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 166,
+      "name": "Storage_Crate_1_Slat_Left_1",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 167,
+      "name": "Storage_Crate_1_Slat_Right_1",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 168,
+      "name": "Storage_Crate_1_Slat_Front_2",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 169,
+      "name": "Storage_Crate_1_Slat_Rear_2",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 170,
+      "name": "Storage_Crate_1_Slat_Left_2",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 171,
+      "name": "Storage_Crate_1_Slat_Right_2",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 172,
+      "name": "Knight_Guard_1_Pelvis",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 173,
+      "name": "Knight_Guard_1_Torso",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 174,
+      "name": "Knight_Guard_1_HelmetHead",
+      "vertex_count": 32,
+      "face_count": 18,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 175,
+      "name": "Knight_Guard_1_HelmetCrest",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 176,
+      "name": "Knight_Guard_1_UpperArm_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 177,
+      "name": "Knight_Guard_1_UpperArm_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 178,
+      "name": "Knight_Guard_1_Forearm_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 179,
+      "name": "Knight_Guard_1_Forearm_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 180,
+      "name": "Knight_Guard_1_PrimarySword",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 181,
+      "name": "Knight_Guard_1_Leg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 182,
+      "name": "Knight_Guard_1_Leg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 183,
+      "name": "Knight_Guard_1_ArmShield",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 184,
+      "name": "Knight_Guard_2_Pelvis",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 185,
+      "name": "Knight_Guard_2_Torso",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 186,
+      "name": "Knight_Guard_2_HelmetHead",
+      "vertex_count": 32,
+      "face_count": 18,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 187,
+      "name": "Knight_Guard_2_HelmetCrest",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 188,
+      "name": "Knight_Guard_2_UpperArm_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 189,
+      "name": "Knight_Guard_2_UpperArm_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 190,
+      "name": "Knight_Guard_2_Forearm_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 191,
+      "name": "Knight_Guard_2_Forearm_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 192,
+      "name": "Knight_Guard_2_PrimarySword",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 193,
+      "name": "Knight_Guard_2_Leg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 194,
+      "name": "Knight_Guard_2_Leg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 195,
+      "name": "Knight_Guard_2_ArmShield",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 196,
+      "name": "Knight_Guard_3_Pelvis",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 197,
+      "name": "Knight_Guard_3_Torso",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 198,
+      "name": "Knight_Guard_3_HelmetHead",
+      "vertex_count": 32,
+      "face_count": 18,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 199,
+      "name": "Knight_Guard_3_HelmetCrest",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 200,
+      "name": "Knight_Guard_3_UpperArm_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 201,
+      "name": "Knight_Guard_3_UpperArm_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 202,
+      "name": "Knight_Guard_3_Forearm_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 203,
+      "name": "Knight_Guard_3_Forearm_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 204,
+      "name": "Knight_Guard_3_PrimarySword",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 205,
+      "name": "Knight_Guard_3_Leg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 206,
+      "name": "Knight_Guard_3_Leg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 207,
+      "name": "Knight_Guard_3_ArmShield",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 208,
+      "name": "Knight_Guard_4_Pelvis",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 209,
+      "name": "Knight_Guard_4_Torso",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 210,
+      "name": "Knight_Guard_4_HelmetHead",
+      "vertex_count": 32,
+      "face_count": 18,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 211,
+      "name": "Knight_Guard_4_HelmetCrest",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 212,
+      "name": "Knight_Guard_4_UpperArm_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 213,
+      "name": "Knight_Guard_4_UpperArm_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 214,
+      "name": "Knight_Guard_4_Forearm_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 215,
+      "name": "Knight_Guard_4_Forearm_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 216,
+      "name": "Knight_Guard_4_PrimarySword",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 217,
+      "name": "Knight_Guard_4_Leg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 218,
+      "name": "Knight_Guard_4_Leg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 219,
+      "name": "Knight_Guard_4_ArmShield",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 220,
+      "name": "Dire_Wolf_1_HipBody",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 221,
+      "name": "Dire_Wolf_1_ChestBody",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 222,
+      "name": "Dire_Wolf_1_WolfHead",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 223,
+      "name": "Dire_Wolf_1_WolfSnout",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 224,
+      "name": "Dire_Wolf_1_WolfTail",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 225,
+      "name": "Dire_Wolf_1_FrontLeg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 226,
+      "name": "Dire_Wolf_1_FrontLeg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 227,
+      "name": "Dire_Wolf_1_BackLeg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 228,
+      "name": "Dire_Wolf_1_BackLeg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 229,
+      "name": "Dire_Wolf_1_Eye_L",
+      "vertex_count": 72,
+      "face_count": 80,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 230,
+      "name": "Dire_Wolf_1_Eye_R",
+      "vertex_count": 72,
+      "face_count": 80,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 231,
+      "name": "Dire_Wolf_1_AlphaDorsalMane",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 232,
+      "name": "Dire_Wolf_2_HipBody",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 233,
+      "name": "Dire_Wolf_2_ChestBody",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 234,
+      "name": "Dire_Wolf_2_WolfHead",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 235,
+      "name": "Dire_Wolf_2_WolfSnout",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 236,
+      "name": "Dire_Wolf_2_WolfTail",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 237,
+      "name": "Dire_Wolf_2_FrontLeg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 238,
+      "name": "Dire_Wolf_2_FrontLeg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 239,
+      "name": "Dire_Wolf_2_BackLeg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 240,
+      "name": "Dire_Wolf_2_BackLeg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 241,
+      "name": "Dire_Wolf_2_Eye_L",
+      "vertex_count": 72,
+      "face_count": 80,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 242,
+      "name": "Dire_Wolf_2_Eye_R",
+      "vertex_count": 72,
+      "face_count": 80,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 243,
+      "name": "Dire_Wolf_3_HipBody",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 244,
+      "name": "Dire_Wolf_3_ChestBody",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 245,
+      "name": "Dire_Wolf_3_WolfHead",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 246,
+      "name": "Dire_Wolf_3_WolfSnout",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 247,
+      "name": "Dire_Wolf_3_WolfTail",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 248,
+      "name": "Dire_Wolf_3_FrontLeg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 249,
+      "name": "Dire_Wolf_3_FrontLeg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 250,
+      "name": "Dire_Wolf_3_BackLeg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 251,
+      "name": "Dire_Wolf_3_BackLeg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 252,
+      "name": "Dire_Wolf_3_Eye_L",
+      "vertex_count": 72,
+      "face_count": 80,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 253,
+      "name": "Dire_Wolf_3_Eye_R",
+      "vertex_count": 72,
+      "face_count": 80,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "error": null,
+  "warnings": []
+}

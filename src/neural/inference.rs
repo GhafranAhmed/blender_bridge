@@ -153,5 +153,12 @@ pub fn generate_3d_from_prompt(prompt: &str, ckpt_dir: &str, out_name: &str) -> 
         repairs.len(),
         outputs.preview_path
     );
+    crate::compiler::editor::save_asset_state(
+      out_name,
+      &crate::compiler::editor::SavedAssetState::Prop {
+         prompt: prompt.into(),
+         spec,
+      },
+    )?;
     Ok(())
 }

@@ -129,6 +129,22 @@ fn main() {
                 println!("Training completed in {:?}", start.elapsed());
             }
         }
+        "train-char" => {
+            let start = Instant::now();
+            if let Err(e) = crate::rig::neural::train_character_model("checkpoints/char_v1") {
+                eprintln!("Character Training Error: {}", e);
+            } else {
+                println!("Character Neural Model trained in {:?}", start.elapsed());
+            }
+        }
+        "train-world" => {
+            let start = Instant::now();
+            if let Err(e) = crate::env::neural::train_world_model("checkpoints/world_v1") {
+                eprintln!("World Training Error: {}", e);
+            } else {
+                println!("World Spatial Neural Model trained in {:?}", start.elapsed());
+            }
+        }
         "generate" => {
             let prompt = args.get(2).map(|s| s.as_str())
                 .unwrap_or("a medium walnut arched-lid treasure chest with warmbrass lock");
@@ -167,6 +183,17 @@ fn main() {
                 Ok(files) => println!("Approved FBX Exported: {:?}", files),
                 Err(e) => eprintln!("FBX Export Error: {}", e),
             }
+        }
+        "edit" => {
+         let source_name = args.get(2).map(|s| s.as_str()).unwrap_or("royal_banquet_citadel");
+         let edit_prompt = args
+             .get(3)
+             .map(|s| s.as_str())
+             .unwrap_or("change knights to obsidian dark and add 2 more wolves");
+         let out_name = args.get(4).map(|s| s.as_str()).unwrap_or(source_name);
+         if let Err(e) = crate::compiler::editor::edit_existing_asset(source_name, edit_prompt, out_name) {
+             eprintln!("Edit Error: {}", e);
+         }
         }
         "eval" | _ => {
             if let Err(e) = eval::run_full_benchmark("datasets/v2", "checkpoints/v2", "results") {

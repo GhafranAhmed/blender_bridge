@@ -6,13 +6,27 @@ pub mod structural;
 
 use crate::bridge;
 use crate::compiler;
-use crate::schema::{BridgeRequest, BridgeResponse, OutputPaths, ScenePlan};
+use crate::schema::{BridgeRequest, BridgeResponse, ExportProfile, OutputPaths, ScenePlan};
 use crate::spatial;
 
 pub fn build_and_validate(
     request_id: &str,
     plan: &mut ScenePlan,
     output_paths: OutputPaths,
+) -> Result<(BridgeResponse, Vec<String>), String> {
+    build_and_validate_with_profile(
+        request_id,
+        plan,
+        output_paths,
+        ExportProfile::PrototypeEngineImportable,
+    )
+}
+
+pub fn build_and_validate_with_profile(
+    request_id: &str,
+    plan: &mut ScenePlan,
+    output_paths: OutputPaths,
+    export_profile: ExportProfile,
 ) -> Result<(BridgeResponse, Vec<String>), String> {
     let mut repair_log = Vec::new();
 
@@ -25,7 +39,7 @@ pub fn build_and_validate(
             protocol_version: 1,
             request_id: request_id.to_string(),
             mode: crate::schema::ExecutionMode::Headless,
-            export_profile: crate::schema::ExportProfile::PrototypeEngineImportable,
+            export_profile,
             complexity_budget: Default::default(),
             output_paths: output_paths.clone(),
             scene_plan: plan.clone(),

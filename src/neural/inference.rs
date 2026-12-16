@@ -137,12 +137,19 @@ pub fn generate_3d_from_prompt(prompt: &str, ckpt_dir: &str, out_name: &str) -> 
         preview_path: format!("generated/{}.png", out_name),
     };
 
-    let (res, repairs) = validator::build_and_validate(out_name, &mut plan, outputs.clone())?;
+    let (res, repairs) = validator::build_and_validate_with_profile(
+        out_name,
+        &mut plan,
+        outputs.clone(),
+        crate::schema::ExportProfile::ProductionBaked,
+    )?;
     let verts: usize = res.part_diagnostics.iter().map(|d| d.vertex_count).sum();
+    let glb_kb = std::fs::metadata(&outputs.glb_path).map(|m| m.len() / 1024).unwrap_or(0);
     println!(
-        "3D Asset Validated (4/4 stages) | Parts: {} | Verts: {} | Repairs: {} | Preview: {}",
+        "3D Asset Validated (ProductionBaked | 4/4 stages) | Parts: {} | LOD0 Verts: {} | GLB: {} KB (PBR + LOD0-2 + UCX Colliders) | Repairs: {} | Preview: {}",
         res.part_diagnostics.len(),
         verts,
+        glb_kb,
         repairs.len(),
         outputs.preview_path
     );

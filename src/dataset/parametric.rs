@@ -860,19 +860,24 @@ fn build_chest(spec: &AssetSpec, name: &str, mats: Vec<Material>, uv: UvProjecti
         Modifier::Bevel { width: 0.005, segments: 2, angle_limit_deg: 30.0 },
         Modifier::SmoothByAngle { angle_deg: 35.0 },
     ];
-    let lid_mods = vec![
-        Modifier::Bevel { width: 0.008, segments: 3, angle_limit_deg: 30.0 },
-        Modifier::SmoothByAngle { angle_deg: 35.0 },
-    ];
     let (w, d, h) = (spec.width, spec.depth, spec.height);
     let inner_w = w - 0.0364;
     let inner_d = d - 0.0364;
     let mut parts = Vec::new();
 
     match spec.variant_idx {
-        // Variant 1: Domed / Vaulted Treasure Chest
+        // Variant 1: Domed / Vaulted Treasure Chest (Smooth Beveled Barrel-Vault Arch)
         1 => {
-            let box_h = h * 0.64;
+            let arch_h = (h * 0.30).clamp(0.11, 0.20);
+            let box_h = (h - arch_h).max(0.24);
+            let lid_w = w + 0.012;
+            let lid_d = d + 0.012;
+            let vault_bevel = (lid_d * 0.46).min(arch_h * 0.85);
+            let vault_mods = vec![
+                Modifier::Bevel { width: vault_bevel, segments: 6, angle_limit_deg: 30.0 },
+                Modifier::SmoothByAngle { angle_deg: 35.0 },
+            ];
+
             parts.push(Part {
                 id: 1, name: "ChestBottom".into(), parent_id: None, topology_policy: TopologyPolicy::ClosedSolid,
                 geometry: GeometryType::Box { width: inner_w, depth: inner_d, height: 0.020 },
@@ -895,34 +900,29 @@ fn build_chest(spec: &AssetSpec, name: &str, mats: Vec<Material>, uv: UvProjecti
                     pivot: PivotMode::Center, material_id: 1, uv_mode: uv.clone(), modifiers: mods.clone(),
                 });
             }
-            let t1_h = h * 0.14;
-            let t2_h = h * 0.12;
-            let t3_h = h * 0.10;
-            let z_t1 = box_h + t1_h * 0.5 - 0.0015;
-            let z_t2 = box_h + t1_h + t2_h * 0.5 - 0.003;
-            let z_t3 = box_h + t1_h + t2_h + t3_h * 0.5 - 0.0045;
             parts.push(Part {
-                id: 6, name: "DomedLid_Tier1".into(), parent_id: Some(1), topology_policy: TopologyPolicy::ClosedSolid,
-                geometry: GeometryType::Box { width: w + 0.008, depth: d + 0.008, height: t1_h },
-                transform: Transform3D::from_pos(0.0, 0.0, z_t1 - 0.010), pivot: PivotMode::Center,
-                material_id: 1, uv_mode: uv.clone(), modifiers: lid_mods.clone(),
+                id: 6, name: "VaultedBarrelLid".into(), parent_id: Some(1), topology_policy: TopologyPolicy::ClosedSolid,
+                geometry: GeometryType::Box { width: lid_w, depth: lid_d, height: arch_h },
+                transform: Transform3D::from_pos(0.0, 0.0, box_h + arch_h * 0.5 - 0.011),
+                pivot: PivotMode::Center, material_id: 1, uv_mode: uv.clone(),
+                modifiers: vault_mods,
             });
-            parts.push(Part {
-                id: 7, name: "DomedLid_Tier2".into(), parent_id: Some(1), topology_policy: TopologyPolicy::ClosedSolid,
-                geometry: GeometryType::Box { width: w + 0.006, depth: d * 0.72, height: t2_h },
-                transform: Transform3D::from_pos(0.0, 0.0, z_t2 - 0.010), pivot: PivotMode::Center,
-                material_id: 1, uv_mode: uv.clone(), modifiers: lid_mods.clone(),
-            });
-            parts.push(Part {
-                id: 8, name: "DomedLid_Crown".into(), parent_id: Some(1), topology_policy: TopologyPolicy::ClosedSolid,
-                geometry: GeometryType::Box { width: w + 0.004, depth: d * 0.42, height: t3_h },
-                transform: Transform3D::from_pos(0.0, 0.0, z_t3 - 0.010), pivot: PivotMode::Center,
-                material_id: 1, uv_mode: uv.clone(), modifiers: lid_mods,
-            });
+            let band_d = lid_d * 0.64;
+            let band_h = 0.010;
+            let lid_top_z = box_h + arch_h - 0.011;
+            for (id, pname, sx) in [(7, "LidBand_Left", -1.0), (8, "LidBand_Right", 1.0)] {
+                parts.push(Part {
+                    id, name: pname.into(), parent_id: Some(1), topology_policy: TopologyPolicy::ClosedSolid,
+                    geometry: GeometryType::Box { width: 0.028, depth: band_d, height: band_h },
+                    transform: Transform3D::from_pos(sx * (w * 0.32), 0.0, lid_top_z + band_h * 0.5 - 0.0015),
+                    pivot: PivotMode::Center, material_id: 2, uv_mode: uv.clone(),
+                    modifiers: vec![],
+                });
+            }
             parts.push(Part {
                 id: 9, name: "TreasureLock".into(), parent_id: Some(1), topology_policy: TopologyPolicy::ClosedSolid,
                 geometry: GeometryType::Box { width: 0.085, depth: 0.014, height: 0.085 },
-                transform: Transform3D::from_pos(0.0, -(d * 0.5 + 0.0055), box_h - 0.057),
+                transform: Transform3D::from_pos(0.0, -(d * 0.5 + 0.0055), box_h - 0.052),
                 pivot: PivotMode::Center, material_id: 2, uv_mode: uv.clone(), modifiers: vec![],
             });
             for (id, pname, sx) in [(10, "FrontStrap_Left", -1.0), (11, "FrontStrap_Right", 1.0)] {

@@ -44,7 +44,8 @@ def main():
     try:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         plan = req["scene_plan"]
-        mat_map = {m["id"]: create_material(m) for m in plan["materials"]}
+        production = req.get("export_profile") == "production_baked"
+        mat_map = {m["id"]: create_material(m, production=production) for m in plan["materials"]}
         obj_map = {}
 
         for part in plan["parts"]:
@@ -66,7 +67,7 @@ def main():
         for part in plan["parts"]:
             response["part_diagnostics"].append(inspect_mesh(part["id"], obj_map[part["id"]]))
 
-        export_all_outputs(req["output_paths"])
+        export_all_outputs(req["output_paths"], obj_map=obj_map, production=production)
         response["status"] = "success"
     except Exception as e:
         response["error"] = {

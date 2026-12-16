@@ -7,10 +7,10 @@ mod planner;
 mod schema;
 mod spatial;
 mod validator;
+mod env;
 
 use dataset::parametric::{spec_to_scene_plan, AssetSpec, PartPrimitive};
 use schema::{ObjectCategory, OutputPaths};
-use std::env;
 use std::time::Instant;
 
 fn run_acceptance_suite() {
@@ -111,7 +111,7 @@ fn run_acceptance_suite() {
 }
 
 fn main() {
-    let args: Vec<String> = env::args().collect();
+    let args: Vec<String> = std::env::args().collect();
     let mode = args.get(1).map(|s| s.as_str()).unwrap_or("eval");
 
     match mode {
@@ -134,6 +134,14 @@ fn main() {
             let out_name = args.get(3).map(|s| s.as_str()).unwrap_or("ai_generated_asset");
             if let Err(e) = neural::inference::generate_3d_from_prompt(prompt, "checkpoints/v2", out_name) {
                 eprintln!("Generation Error: {}", e);
+            }
+        }
+        "env" => {
+            let prompt = args.get(2).map(|s| s.as_str())
+                .unwrap_or("a grand medieval stone castle with watchtowers, gatehouse, inner keep and furnished courtyard");
+            let out_name = args.get(3).map(|s| s.as_str()).unwrap_or("medieval_castle");
+            if let Err(e) = crate::env::generate_environment_from_prompt(prompt, "checkpoints/v2", out_name) {
+                eprintln!("Environment Error: {}", e);
             }
         }
         "eval" | _ => {

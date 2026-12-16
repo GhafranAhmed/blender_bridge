@@ -1,0 +1,12 @@
+﻿{
+    "timestamp_utc":  "2026-12-16T09:20:26Z",
+    "cpu_name":  "Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz",
+    "physical_cores":  4,
+    "logical_threads":  8,
+    "max_clock_mhz":  2201,
+    "total_ram_gb":  15.88,
+    "os_caption":  "Microsoft Windows 10 Pro",
+    "os_build":  "19045",
+    "gpu_name":  "Intel(R) Iris(TM) Pro Graphics 5200",
+    "gpu_driver":  "20.19.15.4624"
+}

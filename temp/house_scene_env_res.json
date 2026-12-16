@@ -1,0 +1,380 @@
+{
+  "protocol_version": 1,
+  "request_id": "house_scene",
+  "status": "success",
+  "blender_version": "3.6.23",
+  "execution_ms": 3322,
+  "part_diagnostics": [
+    {
+      "part_id": 1,
+      "name": "Main_House_StonePlinth",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 2,
+      "name": "Main_House_PlasterWalls",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 3,
+      "name": "Main_House_PitchedHipRoof",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 4,
+      "name": "Main_House_FrontOakDoor",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 5,
+      "name": "Main_House_DoorTimberLintel",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 6,
+      "name": "Main_House_StoneHearthWall",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 7,
+      "name": "Main_House_RoofChimneyCrown",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 8,
+      "name": "Main_House_CornerBeam_FL",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 9,
+      "name": "Main_House_CornerBeam_FR",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 10,
+      "name": "Main_House_CornerBeam_RL",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 11,
+      "name": "Main_House_CornerBeam_RR",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 12,
+      "name": "Main_House_Window_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 13,
+      "name": "Main_House_Window_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 14,
+      "name": "GardenWall_Left_WallCore",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 15,
+      "name": "GardenWall_Left_WalkwayLedge",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 16,
+      "name": "GardenWall_Left_Merlon_1",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 17,
+      "name": "GardenWall_Left_Merlon_2",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 18,
+      "name": "GardenWall_Left_Merlon_3",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 19,
+      "name": "GardenWall_Left_Merlon_4",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 20,
+      "name": "GardenWall_Right_WallCore",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 21,
+      "name": "GardenWall_Right_WalkwayLedge",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 22,
+      "name": "GardenWall_Right_Merlon_1",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 23,
+      "name": "GardenWall_Right_Merlon_2",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 24,
+      "name": "GardenWall_Right_Merlon_3",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 25,
+      "name": "GardenWall_Right_Merlon_4",
+      "vertex_count": 24,
+      "face_count": 26,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 26,
+      "name": "Patio_Table_TableTop",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 27,
+      "name": "Patio_Table_Leg_FrontLeft",
+      "vertex_count": 96,
+      "face_count": 82,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 28,
+      "name": "Patio_Table_Leg_FrontRight",
+      "vertex_count": 96,
+      "face_count": 82,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 29,
+      "name": "Patio_Table_Leg_RearLeft",
+      "vertex_count": 96,
+      "face_count": 82,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 30,
+      "name": "Patio_Table_Leg_RearRight",
+      "vertex_count": 96,
+      "face_count": 82,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 31,
+      "name": "Porch_Chest_ChestBottom",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 32,
+      "name": "Porch_Chest_Wall_Left",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 33,
+      "name": "Porch_Chest_Wall_Right",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 34,
+      "name": "Porch_Chest_Wall_Front",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 35,
+      "name": "Porch_Chest_Wall_Rear",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 36,
+      "name": "Porch_Chest_VaultedBarrelLid",
+      "vertex_count": 296,
+      "face_count": 294,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 28
+    },
+    {
+      "part_id": 37,
+      "name": "Porch_Chest_LidBand_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 38,
+      "name": "Porch_Chest_LidBand_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 39,
+      "name": "Porch_Chest_TreasureLock",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 40,
+      "name": "Porch_Chest_FrontStrap_Left",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 41,
+      "name": "Porch_Chest_FrontStrap_Right",
+      "vertex_count": 8,
+      "face_count": 6,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "error": null,
+  "warnings": []
+}

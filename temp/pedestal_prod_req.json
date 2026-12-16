@@ -1,0 +1,267 @@
+{
+  "protocol_version": 1,
+  "request_id": "pedestal_prod",
+  "mode": "headless",
+  "export_profile": "production_baked",
+  "complexity_budget": {
+    "max_parts": 32,
+    "max_evaluated_vertices": 15000,
+    "max_evaluated_faces": 15000,
+    "max_array_instances": 16,
+    "max_subdivision_level": 2,
+    "max_execution_ms": 15000
+  },
+  "output_paths": {
+    "blend_path": "generated/pedestal_prod.blend",
+    "glb_path": "generated/pedestal_prod.glb",
+    "preview_path": "generated/pedestal_prod.png"
+  },
+  "scene_plan": {
+    "plan_version": 1,
+    "asset_name": "pedestal_prod",
+    "category": "Prop",
+    "style": "CleanModern",
+    "materials": [
+      {
+        "id": 1,
+        "name": "OakWood",
+        "base_color": [
+          0.34,
+          0.18,
+          0.08,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "alpha": 1.0
+      },
+      {
+        "id": 2,
+        "name": "WarmBrass",
+        "base_color": [
+          0.62,
+          0.49,
+          0.22,
+          1.0
+        ],
+        "metallic": 0.9,
+        "roughness": 0.25,
+        "alpha": 1.0
+      },
+      {
+        "id": 3,
+        "name": "OliveCanvas",
+        "base_color": [
+          0.18,
+          0.22,
+          0.14,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.85,
+        "alpha": 1.0
+      },
+      {
+        "id": 4,
+        "name": "WarmLanternGlass",
+        "base_color": [
+          0.95,
+          0.85,
+          0.55,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.15,
+        "alpha": 0.75
+      }
+    ],
+    "parts": [
+      {
+        "id": 1,
+        "name": "PedestalPlinth",
+        "parent_id": null,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Box",
+          "width": 0.42,
+          "depth": 0.42,
+          "height": 0.055
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.0275
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "PedestalCollar",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Cylinder",
+          "radius_top": 0.1512,
+          "radius_bottom": 0.17639999,
+          "height": 0.045,
+          "segments": 24
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.048499998
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "PedestalShaft",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Cylinder",
+          "radius_top": 0.126,
+          "radius_bottom": 0.1386,
+          "height": 0.69140565,
+          "segments": 24
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.41520283
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "PedestalCapital",
+        "parent_id": 1,
+        "topology_policy": "ClosedSolid",
+        "geometry": {
+          "type": "Cylinder",
+          "radius_top": 0.20159999,
+          "radius_bottom": 0.19319999,
+          "height": 0.055,
+          "segments": 28
+        },
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.7869057
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pivot": "Center",
+        "material_id": 1,
+        "uv_mode": {
+          "SmartProject": {
+            "angle_deg": 66.0,
+            "margin": 0.02
+          }
+        },
+        "modifiers": [
+          {
+            "type": "SmoothByAngle",
+            "angle_deg": 35.0
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "GroundContact": {
+          "part_id": 1
+        }
+      }
+    ]
+  }
+}

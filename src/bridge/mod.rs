@@ -46,3 +46,32 @@ pub fn execute_headless(req: &BridgeRequest) -> Result<BridgeResponse, String> {
         fs::read_to_string(&res_path).map_err(|e| format!("Response read failed: {}", e))?;
     serde_json::from_str(&res_str).map_err(|e| format!("Invalid response JSON: {}", e))
 }
+pub fn execute_environment(req: &crate::env::layout::EnvironmentBridgeRequest) -> Result<BridgeResponse, String> {
+    let req_path = format!("temp/{}_env_req.json", req.request_id);
+    let res_path = format!("temp/{}_env_res.json", req.request_id);
+
+    write_atomic_json(&req_path, req).map_err(|e| format!("Env request write failed: {}", e))?;
+
+    let output = Command::new(BLENDER_PATH)
+        .args([
+            "--background",
+            "--python",
+            "bridge/scene_assembler.py",
+            "--",
+            &req_path,
+            &res_path,
+        ])
+        .output()
+        .map_err(|e| format!("Failed to spawn Blender for environment: {}", e))?;
+
+    if !output.status.success() {
+        return Err(format!(
+            "Blender environment error: {}",
+            String::from_utf8_lossy(&output.stderr)
+        ));
+    }
+
+    let res_str =
+        fs::read_to_string(&res_path).map_err(|e| format!("Env response read failed: {}", e))?;
+    serde_json::from_str(&res_str).map_err(|e| format!("Invalid env response JSON: {}", e))
+}

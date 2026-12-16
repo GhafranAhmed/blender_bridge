@@ -11,8 +11,8 @@
     "generated/custom_castle_world.blend",
     "generated/custom_castle_world.png"
   ],
-  "total_vertices": 8094,
-  "total_faces": 7292,
+  "total_vertices": 9390,
+  "total_faces": 8584,
   "modules": [
     {
       "name": "Tower_NW",
@@ -321,6 +321,64 @@
           "name": "Attack",
           "frame_start": 1,
           "frame_end": 37
+        }
+      ]
+    },
+    {
+      "name": "Dire_Wolf_1",
+      "archetype": "QuadrupedDireWolf",
+      "position": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "yaw_deg": 180.0,
+      "bone_count": 8,
+      "default_clip": "Idle",
+      "clips": [
+        {
+          "name": "Idle",
+          "frame_start": 1,
+          "frame_end": 49
+        },
+        {
+          "name": "Walk",
+          "frame_start": 1,
+          "frame_end": 25
+        },
+        {
+          "name": "Attack",
+          "frame_start": 1,
+          "frame_end": 33
+        }
+      ]
+    },
+    {
+      "name": "Dire_Wolf_2",
+      "archetype": "QuadrupedDireWolf",
+      "position": [
+        -4.2,
+        1.6,
+        0.0
+      ],
+      "yaw_deg": 110.0,
+      "bone_count": 8,
+      "default_clip": "Idle",
+      "clips": [
+        {
+          "name": "Idle",
+          "frame_start": 1,
+          "frame_end": 49
+        },
+        {
+          "name": "Walk",
+          "frame_start": 1,
+          "frame_end": 25
+        },
+        {
+          "name": "Attack",
+          "frame_start": 1,
+          "frame_end": 33
         }
       ]
     }

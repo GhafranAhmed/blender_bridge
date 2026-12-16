@@ -1,0 +1,246 @@
+@'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NeuroForge3D Studio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { display: flex; height: 100vh; background: #0f172a; color: #f8fafc; overflow: hidden; }
+    #sidebar { width: 360px; background: #1e293b; border-right: 1px solid #334155; padding: 20px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+    h1 { font-size: 1.2rem; color: #38bdf8; letter-spacing: 0.5px; }
+    label { font-size: 0.78rem; color: #94a3b8; text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 5px; }
+    select, input, textarea { width: 100%; background: #0f172a; border: 1px solid #334155; color: #f8fafc; padding: 9px 11px; border-radius: 6px; font-size: 0.9rem; }
+    textarea { resize: vertical; min-height: 76px; }
+    button { background: #0284c7; color: white; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: 0.15s; }
+    button:hover { background: #0369a1; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    #btn-approve { background: #16a34a; }
+    #btn-approve:hover { background: #15803d; }
+    #log { background: #020617; border: 1px solid #1e293b; border-radius: 6px; padding: 10px; font-family: monospace; font-size: 0.76rem; color: #a7f3d0; min-height: 85px; max-height: 150px; overflow-y: auto; white-space: pre-wrap; }
+    #viewport { flex: 1; position: relative; }
+    #hud { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+    .pill-bar { pointer-events: auto; display: flex; gap: 8px; background: rgba(15, 23, 42, 0.82); padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; }
+    .pill-bar button { padding: 6px 10px; font-size: 0.8rem; background: #334155; }
+    .pill-bar button.active { background: #0284c7; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="sidebar">
+    <h1>NeuroForge3D Studio</h1>
+
+    <div>
+      <label>Pipeline Mode</label>
+      <select id="mode">
+        <option value="world">Living World (Castle / House + NPCs)</option>
+        <option value="rig">Rigged Character (Knight / Dire Wolf)</option>
+        <option value="env">Architecture Environment</option>
+        <option value="generate">Single Prop / Furniture</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Asset ID Name</label>
+      <input id="asset-name" value="royal_castle_draft" />
+    </div>
+
+    <div>
+      <label>Prompt</label>
+      <textarea id="prompt">a grand medieval stone castle with 4 knights, 2 wolves, 2 treasure chests, 1 table, and 3 barrels</textarea>
+    </div>
+
+    <button id="btn-gen">Generate 3D Draft (GLB)</button>
+
+    <div>
+      <label>Saved Drafts & Approved Assets</label>
+      <select id="asset-list"></select>
+    </div>
+
+    <button id="btn-approve">Approve & Export Unity/Unreal FBX</button>
+
+    <div>
+      <label>Pipeline Console</label>
+      <div id="log">Ready. Select a draft or generate a new 3D asset.</div>
+    </div>
+  </div>
+
+  <div id="viewport">
+    <div id="hud">
+      <div class="pill-bar">
+        <button id="btn-wire">Toggle Wireframe</button>
+        <button id="btn-reset-cam">Reset Camera</button>
+      </div>
+      <div class="pill-bar" id="anim-bar" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const vp = document.getElementById('viewport');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x111827);
+
+    const camera = new THREE.PerspectiveCamera(45, vp.clientWidth / vp.clientHeight, 0.05, 500);
+    camera.position.set(10, 8, 10);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(vp.clientWidth, vp.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    vp.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.3));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    dirLight.position.set(12, 18, 10);
+    scene.add(dirLight);
+    scene.add(new THREE.GridHelper(20, 20, 0x334155, 0x1e293b));
+
+    let currentRoot = null;
+    let mixer = null;
+    let actions = [];
+    let wireframe = false;
+    const clock = new THREE.Clock();
+    const loader = new GLTFLoader();
+
+    function frameObject(obj) {
+      const box = new THREE.Box3().setFromObject(obj);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z, 1);
+      controls.target.copy(center);
+      camera.position.copy(center).add(new THREE.Vector3(maxDim * 1.15, maxDim * 0.9, maxDim * 1.15));
+      controls.update();
+    }
+
+    function loadModel(url) {
+      if (currentRoot) scene.remove(currentRoot);
+      mixer = null;
+      actions = [];
+      const animBar = document.getElementById('anim-bar');
+      animBar.innerHTML = '';
+      animBar.style.display = 'none';
+
+      loader.load(url + '?t=' + Date.now(), (gltf) => {
+        currentRoot = gltf.scene;
+        scene.add(currentRoot);
+        frameObject(currentRoot);
+
+        if (gltf.animations && gltf.animations.length > 0) {
+          mixer = new THREE.AnimationMixer(currentRoot);
+          animBar.style.display = 'flex';
+          gltf.animations.forEach((clip, idx) => {
+            const act = mixer.clipAction(clip);
+            actions.push(act);
+            const btn = document.createElement('button');
+            btn.textContent = clip.name;
+            if (idx === 0) { act.play(); btn.classList.add('active'); }
+            btn.onclick = () => {
+              actions.forEach(a => a.stop());
+              animBar.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+              act.reset().play();
+              btn.classList.add('active');
+            };
+            animBar.appendChild(btn);
+          });
+        }
+      });
+    }
+
+    async function refreshAssets(selectName = null) {
+      const res = await fetch('/api/assets');
+      const data = await res.json();
+      const sel = document.getElementById('asset-list');
+      sel.innerHTML = '';
+      data.assets.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.name;
+        opt.textContent = item.has_fbx ? `${item.name}  [FBX APPROVED]` : `${item.name}  [DRAFT]`;
+        sel.appendChild(opt);
+      });
+      if (selectName) sel.value = selectName;
+      if (sel.value) loadModel(`/generated/${sel.value}.glb`);
+    }
+
+    document.getElementById('asset-list').onchange = (e) => {
+      loadModel(`/generated/${e.target.value}.glb`);
+    };
+
+    document.getElementById('btn-gen').onclick = async () => {
+      const btn = document.getElementById('btn-gen');
+      const log = document.getElementById('log');
+      btn.disabled = true;
+      log.textContent = 'Generating 3D draft in Rust + Blender...';
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: document.getElementById('mode').value,
+          name: document.getElementById('asset-name').value,
+          prompt: document.getElementById('prompt').value,
+        }),
+      });
+      const data = await res.json();
+      log.textContent = data.log;
+      btn.disabled = false;
+      if (data.ok) await refreshAssets(data.name);
+    };
+
+    document.getElementById('btn-approve').onclick = async () => {
+      const name = document.getElementById('asset-list').value;
+      if (!name) return;
+      const btn = document.getElementById('btn-approve');
+      const log = document.getElementById('log');
+      btn.disabled = true;
+      log.textContent = `Exporting Unity/Unreal FBX for '${name}'...`;
+      const res = await fetch('/api/approve-fbx', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name }),
+      });
+      const data = await res.json();
+      log.textContent = data.log;
+      btn.disabled = false;
+      if (data.ok) await refreshAssets(name);
+    };
+
+    document.getElementById('btn-wire').onclick = () => {
+      wireframe = !wireframe;
+      if (currentRoot) currentRoot.traverse(c => { if (c.isMesh) c.material.wireframe = wireframe; });
+    };
+
+    document.getElementById('btn-reset-cam').onclick = () => {
+      if (currentRoot) frameObject(currentRoot);
+    };
+
+    window.onresize = () => {
+      camera.aspect = vp.clientWidth / vp.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(vp.clientWidth, vp.clientHeight);
+    };
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (mixer) mixer.update(clock.getDelta());
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+    refreshAssets('custom_castle_world');
+  </script>
+</body>
+</html>
+'@ | Set-Content -Path ui\index.html -Encoding UTF8

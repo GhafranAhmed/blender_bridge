@@ -272,17 +272,20 @@ def export_all_outputs(out_paths, obj_map=None, production=False):
 
     mesh_objs = list(obj_map.values()) if obj_map else [o for o in scene.objects if o.type == "MESH"]
     center, max_dim = _compute_scene_bounds(mesh_objs)
-    scale = max_dim / 0.78
+    # Compute exact bounding sphere distance so entire object/castle fills ~75% of frame
+    fov_rad = 2.0 * math.atan(18.0 / lens)
+    dist = (max_dim * 0.85) / max(math.sin(fov_rad * 0.5), 0.25)
 
+    dir_vec = Vector(cam_dir).normalized()
     cam_data = bpy.data.cameras.new("PreviewCam")
-    cam_data.lens = 42.0
-    cam_data.clip_start = 0.01
-    cam_data.clip_end = 100.0
+    cam_data.lens = lens
+    cam_data.clip_start = 0.05
+    cam_data.clip_end = max(1000.0, dist * 10.0)
     cam_obj = bpy.data.objects.new("PreviewCam", cam_data)
     scene.collection.objects.link(cam_obj)
     scene.camera = cam_obj
 
-    cam_obj.location = center + Vector((1.55 * scale, -1.65 * scale, 1.05 * scale))
+    cam_obj.location = center + dir_vec * dist
     direction = center - cam_obj.location
     cam_obj.rotation_quaternion = direction.to_track_quat("-Z", "Y")
     bpy.ops.render.render(write_still=True)

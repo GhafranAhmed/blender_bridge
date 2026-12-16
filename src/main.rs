@@ -161,6 +161,13 @@ fn main() {
                 eprintln!("World Error: {}", e);
             }
         }
+        "export-fbx" => {
+            let asset_name = args.get(2).map(|s| s.as_str()).unwrap_or("custom_castle_world");
+            match crate::bridge::export_approved_fbx(asset_name) {
+                Ok(files) => println!("Approved FBX Exported: {:?}", files),
+                Err(e) => eprintln!("FBX Export Error: {}", e),
+            }
+        }
         "eval" | _ => {
             if let Err(e) = eval::run_full_benchmark("datasets/v2", "checkpoints/v2", "results") {
                 eprintln!("Benchmark Error: {}", e);

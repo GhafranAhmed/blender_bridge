@@ -134,3 +134,48 @@ pub fn execute_living_world(req: &crate::env::world::LivingWorldBridgeRequest) -
         fs::read_to_string(&res_path).map_err(|e| format!("World response read failed: {}", e))?;
     serde_json::from_str(&res_str).map_err(|e| format!("Invalid world response JSON: {}", e))
 }
+pub fn export_approved_fbx(asset_name: &str) -> Result<Vec<String>, String> {
+    let blend_path = format!("generated/{}.blend", asset_name);
+    if !Path::new(&blend_path).exists() {
+        return Err(format!("Approved .blend not found: '{}'", blend_path));
+    }
+    let out_fbx = format!("generated/{}.fbx", asset_name);
+    let status_path = format!("temp/{}_fbx_status.json", asset_name);
+    fs::create_dir_all("temp").map_err(|e| e.to_string())?;
+
+    let output = Command::new(BLENDER_PATH)
+        .args([
+            "--background",
+            "--python",
+            "bridge/fbx_exporter.py",
+            "--",
+            &blend_path,
+            &out_fbx,
+            &status_path,
+        ])
+        .output()
+        .map_err(|e| format!("Failed to spawn Blender for FBX export: {}", e))?;
+
+    if !output.status.success() {
+        return Err(format!(
+            "Blender FBX error: {}",
+            String::from_utf8_lossy(&output.stderr)
+        ));
+    }
+
+    let status_str = fs::read_to_string(&status_path).map_err(|e| e.to_string())?;
+    let val: serde_json::Value = serde_json::from_str(&status_str).map_err(|e| e.to_string())?;
+    if val["status"].as_str() != Some("success") {
+        return Err(val["error"].as_str().unwrap_or("Unknown FBX export error").into());
+    }
+
+    let files = val["exported_files"]
+        .as_array()
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|v| v.as_str().map(String::from))
+                .collect()
+        })
+        .unwrap_or_default();
+    Ok(files)
+}

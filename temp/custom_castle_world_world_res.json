@@ -3,7 +3,7 @@
   "request_id": "custom_castle_world",
   "status": "success",
   "blender_version": "3.6.23",
-  "execution_ms": 32946,
+  "execution_ms": 45516,
   "part_diagnostics": [
     {
       "part_id": 1,
@@ -1954,6 +1954,204 @@
       "name": "Knight_Guard_4_Leg_R",
       "vertex_count": 56,
       "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 218,
+      "name": "Dire_Wolf_1_HipBody",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 219,
+      "name": "Dire_Wolf_1_ChestBody",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 220,
+      "name": "Dire_Wolf_1_WolfHead",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 221,
+      "name": "Dire_Wolf_1_WolfSnout",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 222,
+      "name": "Dire_Wolf_1_WolfTail",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 223,
+      "name": "Dire_Wolf_1_FrontLeg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 224,
+      "name": "Dire_Wolf_1_FrontLeg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 225,
+      "name": "Dire_Wolf_1_BackLeg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 226,
+      "name": "Dire_Wolf_1_BackLeg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 227,
+      "name": "Dire_Wolf_1_Eye_L",
+      "vertex_count": 72,
+      "face_count": 80,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 228,
+      "name": "Dire_Wolf_1_Eye_R",
+      "vertex_count": 72,
+      "face_count": 80,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 229,
+      "name": "Dire_Wolf_2_HipBody",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 230,
+      "name": "Dire_Wolf_2_ChestBody",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 231,
+      "name": "Dire_Wolf_2_WolfHead",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 232,
+      "name": "Dire_Wolf_2_WolfSnout",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 233,
+      "name": "Dire_Wolf_2_WolfTail",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 234,
+      "name": "Dire_Wolf_2_FrontLeg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 235,
+      "name": "Dire_Wolf_2_FrontLeg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 236,
+      "name": "Dire_Wolf_2_BackLeg_L",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 237,
+      "name": "Dire_Wolf_2_BackLeg_R",
+      "vertex_count": 56,
+      "face_count": 54,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 238,
+      "name": "Dire_Wolf_2_Eye_L",
+      "vertex_count": 72,
+      "face_count": 80,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "part_id": 239,
+      "name": "Dire_Wolf_2_Eye_R",
+      "vertex_count": 72,
+      "face_count": 80,
       "non_manifold_edges": 0,
       "boundary_edges": 0,
       "degenerate_faces": 0
